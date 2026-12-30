@@ -1,0 +1,326 @@
+DAILY-TEST PROJECT STRUCTURE
+============================
+
+daily-test/
+│
+├─ 📄 Configuration & Setup Files
+│  ├─ package.json              (Dependencies, scripts)
+│  ├─ vite.config.js            (Vite build configuration)
+│  ├─ index.html                (HTML entry point)
+│  └─ .gitignore                (Git ignore rules)
+│
+├─ 📚 Documentation Files
+│  ├─ README.md                 (Project overview & features)
+│  ├─ SETUP.md                  (Installation & quick start)
+│  ├─ ARCHITECTURE.md           (System design & data flow)
+│  ├─ COMPONENTS_GUIDE.md       (Component reference)
+│  ├─ EXTENDING.md              (How to add features)
+│  ├─ FAQ.md                    (Troubleshooting)
+│  ├─ QUICK_REFERENCE.md        (One-page cheat sheet)
+│  ├─ PROJECT_SUMMARY.md        (High-level overview)
+│  └─ FILE_STRUCTURE.txt        (This file)
+│
+└─ 📁 src/ (Source Code)
+   │
+   ├─ 🏢 Root Components
+   │  ├─ App.jsx                (Main app component)
+   │  ├─ App.css                (App styles & theme)
+   │  ├─ main.jsx               (React entry point)
+   │  └─ index.css              (Global styles)
+   │
+   ├─ 🧩 components/ (Reusable Components)
+   │  │
+   │  ├─ TestContainer/
+   │  │  ├─ TestContainer.jsx   (Mode selector & loader)
+   │  │  └─ TestContainer.css
+   │  │
+   │  ├─ TestMode/
+   │  │  ├─ TestMode.jsx        (Test-taking interface)
+   │  │  └─ TestMode.css
+   │  │
+   │  ├─ PracticeMode/
+   │  │  ├─ PracticeMode.jsx    (Practice/review interface)
+   │  │  └─ PracticeMode.css
+   │  │
+   │  ├─ QuestionCard/
+   │  │  ├─ QuestionCard.jsx    (Reusable question display)
+   │  │  └─ QuestionCard.css
+   │  │
+   │  ├─ TestProgress/
+   │  │  ├─ TestProgress.jsx    (Progress bar)
+   │  │  └─ TestProgress.css
+   │  │
+   │  └─ ResultModal/
+   │     ├─ ResultModal.jsx     (Score results modal)
+   │     └─ ResultModal.css
+   │
+   └─ 📊 data/ (Data & Utilities)
+      └─ questions.js           (Question database & utilities)
+
+
+COMPONENT RELATIONSHIPS
+=======================
+
+App
+ └─ TestContainer
+     ├─ TestMode
+     │  ├─ TestProgress
+     │  ├─ QuestionCard
+     │  └─ ResultModal
+     │
+     └─ PracticeMode
+         ├─ TestProgress
+         └─ QuestionCard
+
+
+FILE SIZES & DEPENDENCIES
+=========================
+
+Small Files (< 5KB):
+  ├─ src/index.css
+  ├─ src/App.css
+  ├─ src/main.jsx
+  ├─ vite.config.js
+  └─ src/components/*/TestProgress.*
+
+Medium Files (5-10KB):
+  ├─ README.md
+  ├─ SETUP.md
+  ├─ src/App.jsx
+  ├─ src/components/TestMode.*
+  ├─ src/components/QuestionCard.*
+  └─ src/data/questions.js
+
+Large Files (10-20KB):
+  ├─ ARCHITECTURE.md
+  ├─ EXTENDING.md
+  ├─ src/components/PracticeMode.*
+  └─ src/components/ResultModal.*
+
+Documentation (20-50KB):
+  ├─ COMPONENTS_GUIDE.md
+  ├─ FAQ.md
+  ├─ PROJECT_SUMMARY.md
+  └─ QUICK_REFERENCE.md
+
+
+STYLING FILES HIERARCHY
+=======================
+
+Global:
+  └─ src/index.css              (Reset & global styles)
+
+App Level:
+  └─ src/App.css                (Theme & app layout)
+
+Component Level (1-2KB each):
+  ├─ src/components/TestContainer.css
+  ├─ src/components/TestMode.css
+  ├─ src/components/PracticeMode.css
+  ├─ src/components/QuestionCard.css
+  ├─ src/components/TestProgress.css
+  └─ src/components/ResultModal.css
+
+
+STATE MANAGEMENT LOCATIONS
+==========================
+
+App.jsx:
+  ├─ userState
+  │  ├─ hasAttemptedToday (boolean)
+  │  └─ lastAttemptDate (string)
+  └─ onTestCompleted (callback)
+
+TestContainer.jsx:
+  ├─ questions (array)
+  └─ loading (boolean)
+
+TestMode.jsx:
+  ├─ currentIndex (number)
+  ├─ answers (object)
+  ├─ showResults (boolean)
+  └─ score (number)
+
+PracticeMode.jsx:
+  ├─ currentIndex (number)
+  ├─ answers (object)
+  └─ showExplanations (boolean)
+
+
+DATA FILES STRUCTURE
+====================
+
+src/data/questions.js:
+  ├─ allQuestions (array of 20 questions)
+  ├─ getQuestionsForToday() (function)
+  └─ getRandomQuestions() (function)
+
+localStorage:
+  ├─ lastAttemptDate (string)
+  └─ testResults_[DATE] (JSON object)
+
+
+DEPENDENCIES OVERVIEW
+=====================
+
+Production:
+  ├─ react@18.2.0
+  ├─ react-dom@18.2.0
+  ├─ react-router-dom@6.20.0 (optional)
+  └─ axios@1.6.2 (optional)
+
+Development:
+  ├─ vite@5.0.8
+  ├─ @vitejs/plugin-react@4.2.1
+  ├─ @types/react@18.2.37
+  └─ @types/react-dom@18.2.15
+
+Note: react-router-dom & axios are optional (not used in core app)
+
+
+ENTRY POINTS
+============
+
+HTML:
+  └─ index.html
+      └─ <div id="root"></div>
+
+JavaScript:
+  └─ src/main.jsx
+      └─ React.createRoot(document.getElementById('root'))
+          └─ <App />
+
+
+BUILD OUTPUT
+============
+
+npm run build creates:
+  └─ dist/
+      ├─ index.html
+      ├─ assets/
+      │  ├─ index-*.js (bundled JavaScript)
+      │  └─ index-*.css (bundled CSS)
+      └─ vite.svg (favicon)
+
+
+GIT STRUCTURE (Ignored)
+=======================
+
+.gitignore ignores:
+  ├─ node_modules/
+  ├─ dist/
+  ├─ dist-ssr/
+  ├─ *.local
+  ├─ .vscode/
+  ├─ .idea/
+  ├─ .DS_Store
+  └─ *.log
+
+
+RECOMMENDED EXTENSIONS
+======================
+
+For VS Code:
+  ├─ ES7+ React/Redux/React-Native snippets
+  ├─ Prettier - Code formatter
+  ├─ ESLint
+  ├─ React DevTools
+  └─ CSS Intellisense
+
+For Browser:
+  ├─ React DevTools
+  ├─ Redux DevTools (optional)
+  └─ Lighthouse (Performance)
+
+
+KEY FILE RELATIONSHIPS
+======================
+
+index.html imports:
+  └─ main.jsx
+
+main.jsx imports:
+  ├─ React, ReactDOM
+  ├─ App.jsx
+  └─ index.css
+
+App.jsx imports:
+  ├─ TestContainer.jsx
+  └─ App.css
+
+TestContainer.jsx imports:
+  ├─ TestMode.jsx
+  ├─ PracticeMode.jsx
+  ├─ src/data/questions.js
+  └─ TestContainer.css
+
+TestMode.jsx imports:
+  ├─ QuestionCard.jsx
+  ├─ TestProgress.jsx
+  ├─ ResultModal.jsx
+  └─ TestMode.css
+
+PracticeMode.jsx imports:
+  ├─ QuestionCard.jsx
+  ├─ TestProgress.jsx
+  └─ PracticeMode.css
+
+QuestionCard.jsx imports:
+  └─ QuestionCard.css
+
+TestProgress.jsx imports:
+  └─ TestProgress.css
+
+ResultModal.jsx imports:
+  └─ ResultModal.css
+
+
+TOTAL PROJECT SIZE
+==================
+
+Source Code (~100KB):
+  ├─ Components: 30KB
+  ├─ Styles: 25KB
+  ├─ Data: 15KB
+  ├─ App & main: 10KB
+  └─ Config: 5KB
+
+Documentation (~150KB):
+  ├─ README.md: 20KB
+  ├─ ARCHITECTURE.md: 30KB
+  ├─ EXTENDING.md: 40KB
+  ├─ COMPONENTS_GUIDE.md: 35KB
+  └─ Other docs: 25KB
+
+Total (without node_modules): ~250KB
+Installed (with node_modules): ~500MB
+Production Build (dist): ~200KB
+
+
+VERSION HISTORY
+===============
+
+v1.0 (December 30, 2024):
+  ✅ Core functionality complete
+  ✅ 20 sample questions included
+  ✅ Fully responsive design
+  ✅ localStorage integration
+  ✅ Complete documentation
+
+
+QUICK NAVIGATION
+================
+
+Want to...                          Go to...
+├─ See features?                     → README.md
+├─ Install & run?                    → SETUP.md
+├─ Understand architecture?          → ARCHITECTURE.md
+├─ Learn about components?           → COMPONENTS_GUIDE.md
+├─ Add new features?                 → EXTENDING.md
+├─ Troubleshoot issues?              → FAQ.md
+├─ Quick reference?                  → QUICK_REFERENCE.md
+├─ Change colors?                    → src/App.css
+├─ Add questions?                    → src/data/questions.js
+├─ Modify test logic?                → src/components/TestMode.jsx
+├─ Change layout?                    → src/App.jsx
+└─ See everything at once?           → This file (FILE_STRUCTURE.txt)

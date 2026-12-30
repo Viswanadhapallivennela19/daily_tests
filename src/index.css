@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply m-0 p-0 box-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply text-black bg-light-gray;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+      'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.5;
+  }
+
+  button {
+    cursor: pointer;
+    border: none;
+    font-family: inherit;
+    font-size: inherit;
+  }
+
+  input, textarea, select {
+    font-family: inherit;
+    font-size: inherit;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold text-black;
+  }
+
+  p {
+    @apply leading-relaxed text-black;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center rounded-lg font-medium transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none cursor-pointer;
+  }
+
+  .btn-primary {
+    @apply bg-red-orange text-white hover:bg-dark-red shadow-md hover:shadow-lg;
+  }
+
+  .btn-secondary {
+    @apply bg-dark-gray text-black hover:bg-med-gray shadow-sm hover:shadow-md border border-black;
+  }
+
+  .btn-sm {
+    @apply px-3 py-1.5 text-sm;
+  }
+
+  .btn-md {
+    @apply px-4 py-2 text-base;
+  }
+
+  .btn-lg {
+    @apply px-6 py-3 text-lg;
+  }
+
+  .card {
+    @apply rounded-lg bg-white shadow-card hover:shadow-card-hover transition-shadow duration-200 border border-dark-gray;
+  }
+
+  .text-primary {
+    @apply text-red-orange;
+  }
+
+  .bg-primary {
+    @apply bg-red-orange;
+  }
+}
+
