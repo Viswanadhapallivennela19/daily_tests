@@ -4,7 +4,9 @@
 
 @layer base {
   * {
-    @apply m-0 p-0 box-border;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
   }
 
   html {
@@ -12,7 +14,8 @@
   }
 
   body {
-    @apply text-black-dark bg-light-bg;
+    color: #292929;
+    background-color: #F5EEE4;
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
       'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
       sans-serif;
@@ -34,11 +37,13 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-bold text-black-dark;
+    font-weight: 700;
+    color: #292929;
   }
 
   p {
-    @apply leading-relaxed text-black-dark;
+    line-height: 1.5;
+    color: #292929;
   }
 }
 
@@ -48,11 +53,22 @@
   }
 
   .btn-primary {
-    @apply bg-dark-orange text-white hover:opacity-90 shadow-md hover:shadow-lg;
+    background-color: #E74504;
+    color: white;
+  }
+
+  .btn-primary:hover {
+    opacity: 0.9;
   }
 
   .btn-secondary {
-    @apply bg-light-bg text-black-dark hover:bg-light-orange shadow-sm hover:shadow-md border border-light-orange;
+    background-color: #F5EEE4;
+    color: #292929;
+    border: 1px solid #F6A0AA;
+  }
+
+  .btn-secondary:hover {
+    background-color: #F6A0AA;
   }
 
   .btn-sm {
@@ -68,15 +84,16 @@
   }
 
   .card {
-    @apply rounded-lg bg-white shadow-card hover:shadow-card-hover transition-shadow duration-200 border border-light-orange;
+    @apply rounded-lg bg-white shadow-card hover:shadow-card-hover transition-shadow duration-200;
+    border: 1px solid #F6A0AA;
   }
 
   .text-primary {
-    @apply text-dark-orange;
+    color: #E74504;
   }
 
   .bg-primary {
-    @apply bg-dark-orange;
+    background-color: #E74504;
   }
 }
 
