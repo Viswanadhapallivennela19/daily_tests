@@ -19,9 +19,9 @@ function App() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-light-gray">
+    <div className="min-h-screen flex flex-col bg-light-bg">
       {/* HEADER - Mandatory */}
-      <header className="bg-black text-white py-4 px-6 shadow-md">
+      <header className="bg-black-dark text-white py-4 px-6 shadow-md">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-3">
             <BookOpen size={28} />
@@ -30,7 +30,7 @@ function App() {
           {currentPage === 'module' && (
             <button 
               onClick={handleBack}
-              className="p-2 hover:bg-gray-800 rounded-lg transition flex items-center gap-2"
+              className="p-2 hover:bg-dark-orange rounded-lg transition flex items-center gap-2"
             >
               <Home size={24} />
               <span className="text-sm">Back</span>
@@ -51,7 +51,7 @@ function App() {
       </main>
 
       {/* FOOTER - Mandatory */}
-      <footer className="bg-black text-white py-6 px-6 mt-auto">
+      <footer className="bg-black-dark text-white py-6 px-6 mt-auto">
         <div className="max-w-7xl mx-auto text-center">
           <p className="text-sm text-gray-400">
             © 2024 Anatomy & Physiology Syllabus-Based Learning

@@ -86,8 +86,8 @@ function ModuleDetail({ moduleId, onBack }) {
       <div className="flex items-center justify-center py-20">
         <div className="card p-8 w-full">
           <div className="flex flex-col items-center gap-4">
-            <div className="animate-spin h-12 w-12 border-4 border-red-orange border-t-transparent rounded-full"></div>
-            <p className="text-black text-center">Loading module...</p>
+            <div className="animate-spin h-12 w-12 border-4 border-dark-orange border-t-transparent rounded-full"></div>
+            <p className="text-black-dark text-center">Loading module...</p>
           </div>
         </div>
       </div>
@@ -101,23 +101,23 @@ function ModuleDetail({ moduleId, onBack }) {
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="card p-6 bg-dark-gray border border-med-gray"
+          className="card p-6 bg-light-orange border border-light-orange"
         >
-          <p className="text-sm text-gray-600 font-medium mb-1">{currentModule.phase}</p>
-          <h2 className="text-2xl font-bold text-black">{currentModule.title}</h2>
+          <p className="text-sm text-dark-gray font-medium mb-1">{currentModule.phase}</p>
+          <h2 className="text-2xl font-bold text-black-dark">{currentModule.title}</h2>
         </motion.div>
 
         {/* No Data Message */}
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="card p-8 text-center bg-dark-gray border border-med-gray"
+          className="card p-8 text-center bg-light-orange border border-light-orange"
         >
-          <p className="text-black font-semibold text-lg mb-2">Module Coming Soon</p>
-          <p className="text-gray-600">Questions for this module are being prepared. Please check back soon or select another module.</p>
+          <p className="text-black-dark font-semibold text-lg mb-2">Module Coming Soon</p>
+          <p className="text-dark-gray">Questions for this module are being prepared. Please check back soon or select another module.</p>
           <button 
             onClick={onBack}
-            className="mt-6 px-6 py-2 bg-red-orange text-white rounded-lg font-medium hover:bg-dark-red transition"
+            className="mt-6 px-6 py-2 bg-dark-orange text-white rounded-lg font-medium hover:opacity-90 transition"
           >
             Back to Modules
           </button>
@@ -132,11 +132,11 @@ function ModuleDetail({ moduleId, onBack }) {
       <motion.div
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="card p-6 bg-dark-gray border border-med-gray"
+        className="card p-6 bg-light-orange border border-light-orange"
       >
-        <p className="text-sm text-gray-600 font-medium mb-1">{currentModule.phase}</p>
-        <h2 className="text-2xl font-bold text-black">{currentModule.title}</h2>
-        <p className="text-sm text-gray-600 mt-2">{sectionNames.length} Sections | {currentQuestions.length} Questions</p>
+        <p className="text-sm text-dark-gray font-medium mb-1">{currentModule.phase}</p>
+        <h2 className="text-2xl font-bold text-black-dark">{currentModule.title}</h2>
+        <p className="text-sm text-dark-gray mt-2">{sectionNames.length} Sections | {currentQuestions.length} Questions</p>
       </motion.div>
 
       {/* Section Pills (Tabs) */}
@@ -145,7 +145,7 @@ function ModuleDetail({ moduleId, onBack }) {
         animate={{ opacity: 1, y: 0 }}
         className="card p-4"
       >
-        <p className="text-black font-semibold mb-3 text-sm">Select Section:</p>
+        <p className="text-black-dark font-semibold mb-3 text-sm">Select Section:</p>
         <div className="flex flex-wrap gap-2">
           {sectionNames.map((section, idx) => (
             <motion.button
@@ -161,8 +161,8 @@ function ModuleDetail({ moduleId, onBack }) {
               }}
               className={`px-4 py-2 rounded-full font-medium text-sm transition ${
                 selectedSection === section
-                  ? 'bg-red-orange text-white shadow-md'
-                  : 'bg-dark-gray text-black hover:bg-med-gray border border-med-gray'
+                  ? 'bg-dark-orange text-white shadow-md'
+                  : 'bg-light-bg text-black-dark hover:bg-light-orange border border-light-orange'
               }`}
             >
               {section}
@@ -179,18 +179,18 @@ function ModuleDetail({ moduleId, onBack }) {
         className="grid grid-cols-3 gap-4"
       >
         <div className="card p-4 text-center">
-          <p className="text-sm text-gray-600 font-medium mb-2">Total</p>
-          <p className="text-3xl font-bold text-black">{selectedQuestions.length}</p>
+          <p className="text-sm text-dark-gray font-medium mb-2">Total</p>
+          <p className="text-3xl font-bold text-black-dark">{selectedQuestions.length}</p>
         </div>
         <div className="card p-4 text-center">
-          <p className="text-sm text-gray-600 font-medium mb-2">Answered</p>
-          <p className="text-3xl font-bold text-red-orange">
+          <p className="text-sm text-dark-gray font-medium mb-2">Answered</p>
+          <p className="text-3xl font-bold text-dark-orange">
             {selectedQuestions.filter(q => answers[q.id]).length}
           </p>
         </div>
         <div className="card p-4 text-center">
-          <p className="text-sm text-gray-600 font-medium mb-2">Correct</p>
-          <p className="text-3xl font-bold text-black">{correctCount}</p>
+          <p className="text-sm text-dark-gray font-medium mb-2">Correct</p>
+          <p className="text-3xl font-bold text-black-dark">{correctCount}</p>
         </div>
       </motion.div>
 
@@ -217,12 +217,12 @@ function ModuleDetail({ moduleId, onBack }) {
               {/* Question Header */}
               <motion.button
                 onClick={() => toggleQuestion(question.id)}
-                className="w-full p-4 hover:bg-dark-gray transition-colors text-left"
+                className="w-full p-4 hover:bg-light-bg transition-colors text-left"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex-1">
                     <div className="flex items-center gap-2 mb-2">
-                      <span className="font-bold text-red-orange text-sm bg-dark-gray px-2.5 py-1 rounded">
+                      <span className="font-bold text-dark-orange text-sm bg-light-bg px-2.5 py-1 rounded">
                         Q{question.id}
                       </span>
                       {isAnswered && (
@@ -230,21 +230,21 @@ function ModuleDetail({ moduleId, onBack }) {
                           {isCorrect ? (
                             <Check size={18} className="text-green-600" />
                           ) : (
-                            <X size={18} className="text-red-orange" />
+                            <X size={18} className="text-dark-orange" />
                           )}
                         </div>
                       )}
                     </div>
-                    <p className="text-black font-medium">{question.text}</p>
+                    <p className="text-black-dark font-medium">{question.text}</p>
                   </div>
                   <motion.div
                     animate={{ rotate: isExpanded ? 180 : 0 }}
                     transition={{ duration: 0.2 }}
                   >
                     {isExpanded ? (
-                      <ChevronUp size={20} className="text-black" />
+                      <ChevronUp size={20} className="text-black-dark" />
                     ) : (
-                      <ChevronDown size={20} className="text-black" />
+                      <ChevronDown size={20} className="text-black-dark" />
                     )}
                   </motion.div>
                 </div>
@@ -258,7 +258,7 @@ function ModuleDetail({ moduleId, onBack }) {
                     animate={{ height: 'auto', opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
                     transition={{ duration: 0.2 }}
-                    className="border-t border-dark-gray overflow-hidden bg-white"
+                    className="border-t border-light-orange overflow-hidden bg-white"
                   >
                     <div className="p-4 space-y-2">
                       {/* Options */}
@@ -276,10 +276,10 @@ function ModuleDetail({ moduleId, onBack }) {
                               isSelected
                                 ? isCorrectAnswer
                                   ? 'border-green-600 bg-green-50'
-                                  : 'border-red-orange bg-red-50'
+                                  : 'border-dark-orange bg-red-50'
                                 : isAnswered && isCorrectAnswer
                                 ? 'border-green-600 bg-green-50'
-                                : 'border-dark-gray hover:border-red-orange hover:bg-dark-gray'
+                                : 'border-light-orange hover:border-dark-orange hover:bg-light-bg'
                             }`}
                           >
                             <div className="flex items-start gap-2">
@@ -287,19 +287,19 @@ function ModuleDetail({ moduleId, onBack }) {
                                 isSelected
                                   ? isCorrectAnswer
                                     ? 'bg-green-200 text-green-700'
-                                    : 'bg-red-orange text-white'
+                                    : 'bg-dark-orange text-white'
                                   : isAnswered && isCorrectAnswer
                                   ? 'bg-green-200 text-green-700'
-                                  : 'bg-dark-gray text-black'
+                                  : 'bg-light-bg text-black-dark'
                               }`}>
                                 {String.fromCharCode(65 + optIdx)}
                               </span>
-                              <span className="flex-1 text-black">{option.text}</span>
+                              <span className="flex-1 text-black-dark">{option.text}</span>
                               {isCorrectAnswer && isAnswered && (
                                 <Check size={16} className="text-green-600 flex-shrink-0" />
                               )}
                               {isSelected && !isCorrectAnswer && isAnswered && (
-                                <X size={16} className="text-red-orange flex-shrink-0" />
+                                <X size={16} className="text-dark-orange flex-shrink-0" />
                               )}
                             </div>
                           </motion.button>
@@ -312,10 +312,10 @@ function ModuleDetail({ moduleId, onBack }) {
                           initial={{ opacity: 0 }}
                           animate={{ opacity: 1 }}
                           transition={{ duration: 0.3, delay: 0.1 }}
-                          className="mt-3 p-3 rounded bg-dark-gray border border-med-gray text-xs"
+                          className="mt-3 p-3 rounded bg-light-bg border border-light-orange text-xs"
                         >
-                          <p className="text-black font-semibold mb-1">Explanation:</p>
-                          <p className="text-black">{question.explanation}</p>
+                          <p className="text-black-dark font-semibold mb-1">Explanation:</p>
+                          <p className="text-black-dark">{question.explanation}</p>
                         </motion.div>
                       )}
                     </div>
@@ -332,19 +332,19 @@ function ModuleDetail({ moduleId, onBack }) {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.2 }}
-        className="card p-4 bg-dark-gray border border-med-gray"
+        className="card p-4 bg-light-orange border border-light-orange"
       >
         <div className="text-center">
-          <p className="text-black mb-2">Progress: {selectedQuestions.filter(q => answers[q.id]).length} of {selectedQuestions.length}</p>
-          <div className="w-full bg-med-gray rounded-full h-2.5">
+          <p className="text-black-dark mb-2">Progress: {selectedQuestions.filter(q => answers[q.id]).length} of {selectedQuestions.length}</p>
+          <div className="w-full bg-light-bg rounded-full h-2.5">
             <motion.div
               initial={{ width: 0 }}
               animate={{ width: `${(selectedQuestions.filter(q => answers[q.id]).length / selectedQuestions.length) * 100}%` }}
               transition={{ duration: 0.5, ease: 'easeOut' }}
-              className="h-full bg-red-orange rounded-full"
+              className="h-full bg-dark-orange rounded-full"
             />
           </div>
-          <p className="text-black mt-3 text-sm font-semibold">
+          <p className="text-black-dark mt-3 text-sm font-semibold">
             Correct: {correctCount} out of {selectedQuestions.length}
           </p>
         </div>

@@ -5,7 +5,7 @@ function HomePage({ onModuleClick }) {
   const phases = [
     {
       name: 'Phase 1: Foundation',
-      color: 'bg-dark-gray',
+      color: 'bg-dark-orange',
       modules: [
         { id: 1, title: 'Introduction to Anatomy and Physiology', questions: 30 },
         { id: 2, title: 'Cell and Tissues', questions: 30 },
@@ -16,7 +16,7 @@ function HomePage({ onModuleClick }) {
     },
     {
       name: 'Phase 2: Body Systems',
-      color: 'bg-med-gray',
+      color: 'bg-light-orange',
       modules: [
         { id: 6, title: 'Blood and Circulatory System', questions: 30 },
         { id: 7, title: 'Respiratory System', questions: 30 },
@@ -28,7 +28,7 @@ function HomePage({ onModuleClick }) {
     },
     {
       name: 'Phase 3: Sports Physiology',
-      color: 'bg-red-orange',
+      color: 'bg-dark-gray',
       modules: [
         { id: 12, title: 'Exercise Physiology', questions: 30 },
         { id: 13, title: 'Energy Systems', questions: 30 },
@@ -47,8 +47,8 @@ function HomePage({ onModuleClick }) {
         animate={{ opacity: 1, y: 0 }}
         className="text-center mb-8"
       >
-        <h2 className="text-4xl font-bold text-black mb-2">Learn Anatomy & Physiology</h2>
-        <p className="text-gray-600">Select a module to start practicing questions organized by sections</p>
+        <h2 className="text-4xl font-bold text-black-dark mb-2">Learn Anatomy & Physiology</h2>
+        <p className="text-dark-gray">Select a module to start practicing questions organized by sections</p>
       </motion.div>
 
       {/* Phases with Module Cards */}
@@ -62,7 +62,7 @@ function HomePage({ onModuleClick }) {
         >
           {/* Phase Header */}
           <div className={`card p-4 ${phase.color}`}>
-            <h3 className="text-black font-bold text-lg">{phase.name}</h3>
+            <h3 className="text-black-dark font-bold text-lg">{phase.name}</h3>
           </div>
 
           {/* Module Cards Grid */}
@@ -76,17 +76,17 @@ function HomePage({ onModuleClick }) {
                 whileHover={{ scale: 1.02, y: -4 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => onModuleClick(module.id)}
-                className="card p-6 text-left hover:shadow-card-hover transition text-black border-l-4 border-red-orange"
+                className="card p-6 text-left hover:shadow-card-hover transition text-black-dark border-l-4 border-dark-orange"
               >
                 <div className="flex items-start justify-between mb-3">
                   <div className="flex-1">
-                    <span className="text-sm font-semibold text-red-orange">Module {module.id}</span>
-                    <h4 className="text-lg font-bold text-black mt-1">{module.title}</h4>
+                    <span className="text-sm font-semibold text-dark-orange">Module {module.id}</span>
+                    <h4 className="text-lg font-bold text-black-dark mt-1">{module.title}</h4>
                   </div>
-                  <ChevronRight size={24} className="text-red-orange flex-shrink-0" />
+                  <ChevronRight size={24} className="text-dark-orange flex-shrink-0" />
                 </div>
-                <div className="flex items-center gap-2 text-sm text-gray-600">
-                  <span className="bg-dark-gray px-3 py-1 rounded">{module.questions} Questions</span>
+                <div className="flex items-center gap-2 text-sm text-dark-gray">
+                  <span className="bg-light-orange px-3 py-1 rounded">{module.questions} Questions</span>
                 </div>
               </motion.button>
             ))}
@@ -99,20 +99,20 @@ function HomePage({ onModuleClick }) {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.3 }}
-        className="card p-6 bg-dark-gray border border-med-gray text-center mt-12"
+        className="card p-6 bg-light-orange border border-light-orange text-center mt-12"
       >
         <div className="grid grid-cols-3 gap-4">
           <div>
-            <p className="text-gray-600 font-medium mb-1">Total Modules</p>
-            <p className="text-3xl font-bold text-black">16</p>
+            <p className="text-dark-gray font-medium mb-1">Total Modules</p>
+            <p className="text-3xl font-bold text-black-dark">16</p>
           </div>
           <div>
-            <p className="text-gray-600 font-medium mb-1">Total Questions</p>
-            <p className="text-3xl font-bold text-red-orange">480</p>
+            <p className="text-dark-gray font-medium mb-1">Total Questions</p>
+            <p className="text-3xl font-bold text-dark-orange">480</p>
           </div>
           <div>
-            <p className="text-gray-600 font-medium mb-1">Learning Phases</p>
-            <p className="text-3xl font-bold text-black">3</p>
+            <p className="text-dark-gray font-medium mb-1">Learning Phases</p>
+            <p className="text-3xl font-bold text-black-dark">3</p>
           </div>
         </div>
       </motion.div>

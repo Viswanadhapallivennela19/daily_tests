@@ -7,12 +7,12 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Light gray, black, and red-orange only
-        'light-gray': '#f5f5f5',
-        'dark-gray': '#e0e0e0',
-        'med-gray': '#cccccc',
-        'red-orange': '#ff6b4a',
-        'dark-red': '#e63946',
+        // Custom color palette
+        'dark-orange': '#E74504',
+        'light-orange': '#F6A0AA',
+        'light-bg': '#F5EEE4',
+        'dark-gray': '#585757',
+        'black-dark': '#292929',
       },
       animation: {
         fadeIn: 'fadeIn 0.3s ease-in',

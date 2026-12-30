@@ -12,7 +12,7 @@
   }
 
   body {
-    @apply text-black bg-light-gray;
+    @apply text-black-dark bg-light-bg;
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
       'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
       sans-serif;
@@ -34,11 +34,11 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-bold text-black;
+    @apply font-bold text-black-dark;
   }
 
   p {
-    @apply leading-relaxed text-black;
+    @apply leading-relaxed text-black-dark;
   }
 }
 
@@ -48,11 +48,11 @@
   }
 
   .btn-primary {
-    @apply bg-red-orange text-white hover:bg-dark-red shadow-md hover:shadow-lg;
+    @apply bg-dark-orange text-white hover:opacity-90 shadow-md hover:shadow-lg;
   }
 
   .btn-secondary {
-    @apply bg-dark-gray text-black hover:bg-med-gray shadow-sm hover:shadow-md border border-black;
+    @apply bg-light-bg text-black-dark hover:bg-light-orange shadow-sm hover:shadow-md border border-light-orange;
   }
 
   .btn-sm {
@@ -68,15 +68,15 @@
   }
 
   .card {
-    @apply rounded-lg bg-white shadow-card hover:shadow-card-hover transition-shadow duration-200 border border-dark-gray;
+    @apply rounded-lg bg-white shadow-card hover:shadow-card-hover transition-shadow duration-200 border border-light-orange;
   }
 
   .text-primary {
-    @apply text-red-orange;
+    @apply text-dark-orange;
   }
 
   .bg-primary {
-    @apply bg-red-orange;
+    @apply bg-dark-orange;
   }
 }
 
