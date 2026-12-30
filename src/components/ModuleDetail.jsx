@@ -1,0 +1,324 @@
+import { useState, useEffect } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
+import { ChevronDown, ChevronUp, Check, X } from 'lucide-react'
+import module1Questions from '../data/module1-questions'
+import module2Questions from '../data/module2-questions'
+import module3Questions from '../data/module3-questions'
+
+function ModuleDetail({ moduleId, onBack }) {
+  const [loading, setLoading] = useState(true)
+  const [selectedSection, setSelectedSection] = useState(null)
+  const [expandedQuestion, setExpandedQuestion] = useState(null)
+  const [answers, setAnswers] = useState({})
+
+  const moduleData = {
+    1: module1Questions,
+    2: module2Questions,
+    3: module3Questions,
+  }
+
+  const currentQuestions = moduleData[moduleId] || []
+
+  const modules = [
+    { id: 1, title: 'Module 1: Introduction to Anatomy and Physiology', phase: 'Phase 1' },
+    { id: 2, title: 'Module 2: Cell and Tissues', phase: 'Phase 1' },
+    { id: 3, title: 'Module 3: Skeletal System', phase: 'Phase 1' },
+    { id: 4, title: 'Module 4: Joints', phase: 'Phase 1' },
+    { id: 5, title: 'Module 5: Muscular System', phase: 'Phase 1' },
+    { id: 6, title: 'Module 6: Blood and Circulatory System', phase: 'Phase 2' },
+    { id: 7, title: 'Module 7: Respiratory System', phase: 'Phase 2' },
+    { id: 8, title: 'Module 8: Digestive System', phase: 'Phase 2' },
+    { id: 9, title: 'Module 9: Nervous System', phase: 'Phase 2' },
+    { id: 10, title: 'Module 10: Endocrine System', phase: 'Phase 2' },
+    { id: 11, title: 'Module 11: Excretory System', phase: 'Phase 2' },
+    { id: 12, title: 'Module 12: Exercise Physiology', phase: 'Phase 3' },
+    { id: 13, title: 'Module 13: Energy Systems', phase: 'Phase 3' },
+    { id: 14, title: 'Module 14: Effects of Exercise on Body Systems', phase: 'Phase 3' },
+    { id: 15, title: 'Module 15: Fatigue and Recovery', phase: 'Phase 3' },
+    { id: 16, title: 'Module 16: Nutrition and Physiology', phase: 'Phase 3' },
+  ]
+
+  const currentModule = modules[moduleId - 1]
+
+  useEffect(() => {
+    setLoading(false)
+    // Set first section as default
+    if (currentQuestions.length > 0) {
+      const sections = {}
+      currentQuestions.forEach(q => {
+        const section = q.section || 'General'
+        if (!sections[section]) {
+          sections[section] = true
+        }
+      })
+      const firstSection = Object.keys(sections)[0]
+      setSelectedSection(firstSection)
+    }
+  }, [moduleId])
+
+  // Group questions by section
+  const sections = {}
+  currentQuestions.forEach(q => {
+    const section = q.section || 'General'
+    if (!sections[section]) {
+      sections[section] = []
+    }
+    sections[section].push(q)
+  })
+
+  const sectionNames = Object.keys(sections)
+  const selectedQuestions = selectedSection ? sections[selectedSection] : []
+  const correctCount = selectedQuestions.filter(q => answers[q.id] === q.correctAnswer).length
+
+  const handleSelectAnswer = (questionId, optionId) => {
+    setAnswers({
+      ...answers,
+      [questionId]: optionId,
+    })
+  }
+
+  const toggleQuestion = (questionId) => {
+    setExpandedQuestion(expandedQuestion === questionId ? null : questionId)
+  }
+
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center py-20">
+        <div className="card p-8 w-full">
+          <div className="flex flex-col items-center gap-4">
+            <div className="animate-spin h-12 w-12 border-4 border-red-orange border-t-transparent rounded-full"></div>
+            <p className="text-black text-center">Loading module...</p>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <div className="space-y-6">
+      {/* Module Header */}
+      <motion.div
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="card p-6 bg-dark-gray border border-med-gray"
+      >
+        <p className="text-sm text-gray-600 font-medium mb-1">{currentModule.phase}</p>
+        <h2 className="text-2xl font-bold text-black">{currentModule.title}</h2>
+        <p className="text-sm text-gray-600 mt-2">{sectionNames.length} Sections | {currentQuestions.length} Questions</p>
+      </motion.div>
+
+      {/* Section Pills (Tabs) */}
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="card p-4"
+      >
+        <p className="text-black font-semibold mb-3 text-sm">Select Section:</p>
+        <div className="flex flex-wrap gap-2">
+          {sectionNames.map((section, idx) => (
+            <motion.button
+              key={section}
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: idx * 0.05 }}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              onClick={() => {
+                setSelectedSection(section)
+                setExpandedQuestion(null)
+              }}
+              className={`px-4 py-2 rounded-full font-medium text-sm transition ${
+                selectedSection === section
+                  ? 'bg-red-orange text-white shadow-md'
+                  : 'bg-dark-gray text-black hover:bg-med-gray border border-med-gray'
+              }`}
+            >
+              {section}
+            </motion.button>
+          ))}
+        </div>
+      </motion.div>
+
+      {/* Stats */}
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.1 }}
+        className="grid grid-cols-3 gap-4"
+      >
+        <div className="card p-4 text-center">
+          <p className="text-sm text-gray-600 font-medium mb-2">Total</p>
+          <p className="text-3xl font-bold text-black">{selectedQuestions.length}</p>
+        </div>
+        <div className="card p-4 text-center">
+          <p className="text-sm text-gray-600 font-medium mb-2">Answered</p>
+          <p className="text-3xl font-bold text-red-orange">
+            {selectedQuestions.filter(q => answers[q.id]).length}
+          </p>
+        </div>
+        <div className="card p-4 text-center">
+          <p className="text-sm text-gray-600 font-medium mb-2">Correct</p>
+          <p className="text-3xl font-bold text-black">{correctCount}</p>
+        </div>
+      </motion.div>
+
+      {/* Questions */}
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.15 }}
+        className="space-y-3"
+      >
+        {selectedQuestions.map((question, qIdx) => {
+          const isExpanded = expandedQuestion === question.id
+          const isAnswered = !!answers[question.id]
+          const isCorrect = answers[question.id] === question.correctAnswer
+
+          return (
+            <motion.div
+              key={`q-${question.id}`}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: qIdx * 0.03 }}
+              className="card"
+            >
+              {/* Question Header */}
+              <motion.button
+                onClick={() => toggleQuestion(question.id)}
+                className="w-full p-4 hover:bg-dark-gray transition-colors text-left"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex-1">
+                    <div className="flex items-center gap-2 mb-2">
+                      <span className="font-bold text-red-orange text-sm bg-dark-gray px-2.5 py-1 rounded">
+                        Q{question.id}
+                      </span>
+                      {isAnswered && (
+                        <div>
+                          {isCorrect ? (
+                            <Check size={18} className="text-green-600" />
+                          ) : (
+                            <X size={18} className="text-red-orange" />
+                          )}
+                        </div>
+                      )}
+                    </div>
+                    <p className="text-black font-medium">{question.text}</p>
+                  </div>
+                  <motion.div
+                    animate={{ rotate: isExpanded ? 180 : 0 }}
+                    transition={{ duration: 0.2 }}
+                  >
+                    {isExpanded ? (
+                      <ChevronUp size={20} className="text-black" />
+                    ) : (
+                      <ChevronDown size={20} className="text-black" />
+                    )}
+                  </motion.div>
+                </div>
+              </motion.button>
+
+              {/* Answer Options */}
+              <AnimatePresence>
+                {isExpanded && (
+                  <motion.div
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: 'auto', opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.2 }}
+                    className="border-t border-dark-gray overflow-hidden bg-white"
+                  >
+                    <div className="p-4 space-y-2">
+                      {/* Options */}
+                      {question.options.map((option, optIdx) => {
+                        const isSelected = answers[question.id] === option.id
+                        const isCorrectAnswer = option.id === question.correctAnswer
+
+                        return (
+                          <motion.button
+                            key={`opt-${question.id}-${optIdx}`}
+                            whileHover={{ x: 2 }}
+                            whileTap={{ scale: 0.98 }}
+                            onClick={() => handleSelectAnswer(question.id, option.id)}
+                            className={`w-full p-3 rounded border text-left text-sm transition ${
+                              isSelected
+                                ? isCorrectAnswer
+                                  ? 'border-green-600 bg-green-50'
+                                  : 'border-red-orange bg-red-50'
+                                : isAnswered && isCorrectAnswer
+                                ? 'border-green-600 bg-green-50'
+                                : 'border-dark-gray hover:border-red-orange hover:bg-dark-gray'
+                            }`}
+                          >
+                            <div className="flex items-start gap-2">
+                              <span className={`font-bold text-xs px-2 py-0.5 rounded flex-shrink-0 ${
+                                isSelected
+                                  ? isCorrectAnswer
+                                    ? 'bg-green-200 text-green-700'
+                                    : 'bg-red-orange text-white'
+                                  : isAnswered && isCorrectAnswer
+                                  ? 'bg-green-200 text-green-700'
+                                  : 'bg-dark-gray text-black'
+                              }`}>
+                                {String.fromCharCode(65 + optIdx)}
+                              </span>
+                              <span className="flex-1 text-black">{option.text}</span>
+                              {isCorrectAnswer && isAnswered && (
+                                <Check size={16} className="text-green-600 flex-shrink-0" />
+                              )}
+                              {isSelected && !isCorrectAnswer && isAnswered && (
+                                <X size={16} className="text-red-orange flex-shrink-0" />
+                              )}
+                            </div>
+                          </motion.button>
+                        )
+                      })}
+
+                      {/* Explanation */}
+                      {isAnswered && question.explanation && (
+                        <motion.div
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: 1 }}
+                          transition={{ duration: 0.3, delay: 0.1 }}
+                          className="mt-3 p-3 rounded bg-dark-gray border border-med-gray text-xs"
+                        >
+                          <p className="text-black font-semibold mb-1">Explanation:</p>
+                          <p className="text-black">{question.explanation}</p>
+                        </motion.div>
+                      )}
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </motion.div>
+          )
+        })}
+      </motion.div>
+
+      {/* Summary */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.2 }}
+        className="card p-4 bg-dark-gray border border-med-gray"
+      >
+        <div className="text-center">
+          <p className="text-black mb-2">Progress: {selectedQuestions.filter(q => answers[q.id]).length} of {selectedQuestions.length}</p>
+          <div className="w-full bg-med-gray rounded-full h-2.5">
+            <motion.div
+              initial={{ width: 0 }}
+              animate={{ width: `${(selectedQuestions.filter(q => answers[q.id]).length / selectedQuestions.length) * 100}%` }}
+              transition={{ duration: 0.5, ease: 'easeOut' }}
+              className="h-full bg-red-orange rounded-full"
+            />
+          </div>
+          <p className="text-black mt-3 text-sm font-semibold">
+            Correct: {correctCount} out of {selectedQuestions.length}
+          </p>
+        </div>
+      </motion.div>
+    </div>
+  )
+}
+
+export default ModuleDetail

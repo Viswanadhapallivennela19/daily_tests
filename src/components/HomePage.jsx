@@ -1,0 +1,123 @@
+import { motion } from 'framer-motion'
+import { ChevronRight } from 'lucide-react'
+
+function HomePage({ onModuleClick }) {
+  const phases = [
+    {
+      name: 'Phase 1: Foundation',
+      color: 'bg-dark-gray',
+      modules: [
+        { id: 1, title: 'Introduction to Anatomy and Physiology', questions: 30 },
+        { id: 2, title: 'Cell and Tissues', questions: 30 },
+        { id: 3, title: 'Skeletal System', questions: 30 },
+        { id: 4, title: 'Joints', questions: 30 },
+        { id: 5, title: 'Muscular System', questions: 30 },
+      ]
+    },
+    {
+      name: 'Phase 2: Body Systems',
+      color: 'bg-med-gray',
+      modules: [
+        { id: 6, title: 'Blood and Circulatory System', questions: 30 },
+        { id: 7, title: 'Respiratory System', questions: 30 },
+        { id: 8, title: 'Digestive System', questions: 30 },
+        { id: 9, title: 'Nervous System', questions: 30 },
+        { id: 10, title: 'Endocrine System', questions: 30 },
+        { id: 11, title: 'Excretory System', questions: 30 },
+      ]
+    },
+    {
+      name: 'Phase 3: Sports Physiology',
+      color: 'bg-red-orange',
+      modules: [
+        { id: 12, title: 'Exercise Physiology', questions: 30 },
+        { id: 13, title: 'Energy Systems', questions: 30 },
+        { id: 14, title: 'Effects of Exercise on Body Systems', questions: 30 },
+        { id: 15, title: 'Fatigue and Recovery', questions: 30 },
+        { id: 16, title: 'Nutrition and Physiology', questions: 30 },
+      ]
+    }
+  ]
+
+  return (
+    <div className="space-y-8">
+      {/* Header */}
+      <motion.div
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="text-center mb-8"
+      >
+        <h2 className="text-4xl font-bold text-black mb-2">Learn Anatomy & Physiology</h2>
+        <p className="text-gray-600">Select a module to start practicing questions organized by sections</p>
+      </motion.div>
+
+      {/* Phases with Module Cards */}
+      {phases.map((phase, phaseIdx) => (
+        <motion.div
+          key={phase.name}
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: phaseIdx * 0.1 }}
+          className="space-y-4"
+        >
+          {/* Phase Header */}
+          <div className={`card p-4 ${phase.color}`}>
+            <h3 className="text-black font-bold text-lg">{phase.name}</h3>
+          </div>
+
+          {/* Module Cards Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {phase.modules.map((module, moduleIdx) => (
+              <motion.button
+                key={module.id}
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: phaseIdx * 0.1 + moduleIdx * 0.05 }}
+                whileHover={{ scale: 1.02, y: -4 }}
+                whileTap={{ scale: 0.98 }}
+                onClick={() => onModuleClick(module.id)}
+                className="card p-6 text-left hover:shadow-card-hover transition text-black border-l-4 border-red-orange"
+              >
+                <div className="flex items-start justify-between mb-3">
+                  <div className="flex-1">
+                    <span className="text-sm font-semibold text-red-orange">Module {module.id}</span>
+                    <h4 className="text-lg font-bold text-black mt-1">{module.title}</h4>
+                  </div>
+                  <ChevronRight size={24} className="text-red-orange flex-shrink-0" />
+                </div>
+                <div className="flex items-center gap-2 text-sm text-gray-600">
+                  <span className="bg-dark-gray px-3 py-1 rounded">{module.questions} Questions</span>
+                </div>
+              </motion.button>
+            ))}
+          </div>
+        </motion.div>
+      ))}
+
+      {/* Stats */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.3 }}
+        className="card p-6 bg-dark-gray border border-med-gray text-center mt-12"
+      >
+        <div className="grid grid-cols-3 gap-4">
+          <div>
+            <p className="text-gray-600 font-medium mb-1">Total Modules</p>
+            <p className="text-3xl font-bold text-black">16</p>
+          </div>
+          <div>
+            <p className="text-gray-600 font-medium mb-1">Total Questions</p>
+            <p className="text-3xl font-bold text-red-orange">480</p>
+          </div>
+          <div>
+            <p className="text-gray-600 font-medium mb-1">Learning Phases</p>
+            <p className="text-3xl font-bold text-black">3</p>
+          </div>
+        </div>
+      </motion.div>
+    </div>
+  )
+}
+
+export default HomePage
