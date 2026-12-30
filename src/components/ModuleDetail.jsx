@@ -94,6 +94,38 @@ function ModuleDetail({ moduleId, onBack }) {
     )
   }
 
+  if (currentQuestions.length === 0) {
+    return (
+      <div className="space-y-6">
+        {/* Module Header */}
+        <motion.div
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="card p-6 bg-dark-gray border border-med-gray"
+        >
+          <p className="text-sm text-gray-600 font-medium mb-1">{currentModule.phase}</p>
+          <h2 className="text-2xl font-bold text-black">{currentModule.title}</h2>
+        </motion.div>
+
+        {/* No Data Message */}
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="card p-8 text-center bg-dark-gray border border-med-gray"
+        >
+          <p className="text-black font-semibold text-lg mb-2">Module Coming Soon</p>
+          <p className="text-gray-600">Questions for this module are being prepared. Please check back soon or select another module.</p>
+          <button 
+            onClick={onBack}
+            className="mt-6 px-6 py-2 bg-red-orange text-white rounded-lg font-medium hover:bg-dark-red transition"
+          >
+            Back to Modules
+          </button>
+        </motion.div>
+      </div>
+    )
+  }
+
   return (
     <div className="space-y-6">
       {/* Module Header */}
