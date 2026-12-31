@@ -2,12 +2,8 @@ import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ChevronDown, ChevronUp, Check, X } from 'lucide-react'
 import { useAppContext } from '../context/AppContext'
-import module1Questions from '../data/module1-questions'
-import module2Questions from '../data/module2-questions'
-import module3Questions from '../data/module3-questions'
-import module1TeluguQuestions from '../data/module1-questions-telugu'
-import module2TeluguQuestions from '../data/module2-questions-telugu'
-import module3TeluguQuestions from '../data/module3-questions-telugu'
+import allQuestions from '../data/all-questions'
+import allTeluguQuestions from '../data/all-questions-telugu'
 
 function ModuleDetail({ moduleId, onBack }) {
   const { language } = useAppContext()
@@ -16,34 +12,14 @@ function ModuleDetail({ moduleId, onBack }) {
   const [expandedQuestion, setExpandedQuestion] = useState(null)
   const [answers, setAnswers] = useState({})
 
-  const moduleData = {
-    1: { english: module1Questions, telugu: module1TeluguQuestions },
-    2: { english: module2Questions, telugu: module2TeluguQuestions },
-    3: { english: module3Questions, telugu: module3TeluguQuestions },
-  }
-
-  const currentQuestions = moduleData[moduleId]?.[language] || []
+  // For now, we only have one module with all questions
+  const currentQuestions = language === 'english' ? allQuestions : allTeluguQuestions
 
   const modules = [
-    { id: 1, title: 'Module 1: Introduction to Anatomy and Physiology', phase: 'Phase 1' },
-    { id: 2, title: 'Module 2: Cell and Tissues', phase: 'Phase 1' },
-    { id: 3, title: 'Module 3: Skeletal System', phase: 'Phase 1' },
-    { id: 4, title: 'Module 4: Joints', phase: 'Phase 1' },
-    { id: 5, title: 'Module 5: Muscular System', phase: 'Phase 1' },
-    { id: 6, title: 'Module 6: Blood and Circulatory System', phase: 'Phase 2' },
-    { id: 7, title: 'Module 7: Respiratory System', phase: 'Phase 2' },
-    { id: 8, title: 'Module 8: Digestive System', phase: 'Phase 2' },
-    { id: 9, title: 'Module 9: Nervous System', phase: 'Phase 2' },
-    { id: 10, title: 'Module 10: Endocrine System', phase: 'Phase 2' },
-    { id: 11, title: 'Module 11: Excretory System', phase: 'Phase 2' },
-    { id: 12, title: 'Module 12: Exercise Physiology', phase: 'Phase 3' },
-    { id: 13, title: 'Module 13: Energy Systems', phase: 'Phase 3' },
-    { id: 14, title: 'Module 14: Effects of Exercise on Body Systems', phase: 'Phase 3' },
-    { id: 15, title: 'Module 15: Fatigue and Recovery', phase: 'Phase 3' },
-    { id: 16, title: 'Module 16: Nutrition and Physiology', phase: 'Phase 3' },
+    { id: 1, title: 'Introduction to Anatomy and Physiology', phase: 'Foundation' },
   ]
 
-  const currentModule = modules[moduleId - 1]
+  const currentModule = modules[0]
 
   useEffect(() => {
     setLoading(false)

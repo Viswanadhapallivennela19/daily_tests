@@ -2,12 +2,8 @@ import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Check, X, ChevronLeft, ChevronRight } from 'lucide-react'
 import { useAppContext } from '../context/AppContext'
-import module1Questions from '../data/module1-questions'
-import module2Questions from '../data/module2-questions'
-import module3Questions from '../data/module3-questions'
-import module1TeluguQuestions from '../data/module1-questions-telugu'
-import module2TeluguQuestions from '../data/module2-questions-telugu'
-import module3TeluguQuestions from '../data/module3-questions-telugu'
+import allQuestions from '../data/all-questions'
+import allTeluguQuestions from '../data/all-questions-telugu'
 
 function QuizMode({ moduleId, onBack }) {
   const { language } = useAppContext()
@@ -16,21 +12,14 @@ function QuizMode({ moduleId, onBack }) {
   const [submitted, setSubmitted] = useState({})
   const [loading, setLoading] = useState(true)
 
-  const moduleData = {
-    1: { english: module1Questions, telugu: module1TeluguQuestions },
-    2: { english: module2Questions, telugu: module2TeluguQuestions },
-    3: { english: module3Questions, telugu: module3TeluguQuestions },
-  }
-
-  const currentQuestions = moduleData[moduleId]?.[language] || []
+  // For now, we only have one module with all questions
+  const currentQuestions = language === 'english' ? allQuestions : allTeluguQuestions
 
   const modules = [
-    { id: 1, title: 'Introduction to Anatomy and Physiology', title_te: 'శరీర నిర్మాణ మరియు శరీర క్రియల పరిచయం', phase: 'Phase 1' },
-    { id: 2, title: 'Cell and Tissues', title_te: 'కణం మరియు కణజాలాలు', phase: 'Phase 1' },
-    { id: 3, title: 'Skeletal System', title_te: 'కండర వ్యవస్థ', phase: 'Phase 1' },
+    { id: 1, title: 'Introduction to Anatomy and Physiology', title_te: 'శరీర నిర్మాణ మరియు శరీర క్రియల పరిచయం', phase: 'Foundation' },
   ]
 
-  const currentModule = modules[moduleId - 1]
+  const currentModule = modules[0]
   const currentQuestion = currentQuestions[currentQuestionIndex]
   const answeredCount = Object.keys(answers).length
 

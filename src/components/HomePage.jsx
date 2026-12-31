@@ -5,45 +5,15 @@ import { useAppContext } from '../context/AppContext'
 function HomePage({ onModuleClick }) {
   const { language } = useAppContext()
 
-  const phases = [
-    {
-      name: language === 'english' ? 'Phase 1: Foundation' : 'దశ 1: పునాది',
-      name_te: 'దశ 1: పునాది',
-      color: 'bg-dark-orange',
-      modules: [
-        { id: 1, title: 'Introduction to Anatomy and Physiology', title_te: 'శరీర నిర్మాణ మరియు శరీర క్రియల పరిచయం', questions: 30 },
-        { id: 2, title: 'Cell and Tissues', title_te: 'కణం మరియు కణజాలాలు', questions: 30 },
-        { id: 3, title: 'Skeletal System', title_te: 'కండర వ్యవస్థ', questions: 30 },
-        { id: 4, title: 'Joints', title_te: 'సంధులు', questions: 30 },
-        { id: 5, title: 'Muscular System', title_te: 'కండర వ్యవస్థ', questions: 30 },
-      ]
-    },
-    {
-      name: language === 'english' ? 'Phase 2: Body Systems' : 'దశ 2: శరీర వ్యవస్థలు',
-      name_te: 'దశ 2: శరీర వ్యవస్థలు',
-      color: 'bg-light-orange',
-      modules: [
-        { id: 6, title: 'Blood and Circulatory System', title_te: 'రక్తం మరియు సంచార వ్యవస్థ', questions: 30 },
-        { id: 7, title: 'Respiratory System', title_te: 'శ్వాస వ్యవస్థ', questions: 30 },
-        { id: 8, title: 'Digestive System', title_te: 'జీర్ణ వ్యవస్థ', questions: 30 },
-        { id: 9, title: 'Nervous System', title_te: 'నాడీ వ్యవస్థ', questions: 30 },
-        { id: 10, title: 'Endocrine System', title_te: 'గ్రంథి వ్యవస్థ', questions: 30 },
-        { id: 11, title: 'Excretory System', title_te: 'విసర్జన వ్యవస్థ', questions: 30 },
-      ]
-    },
-    {
-      name: language === 'english' ? 'Phase 3: Sports Physiology' : 'దశ 3: క్రీడాఙ్ఘ శరీర క్రియలు',
-      name_te: 'దశ 3: క్రీడాఙ్ఘ శరీర క్రియలు',
-      color: 'bg-dark-gray',
-      modules: [
-        { id: 12, title: 'Exercise Physiology', title_te: 'వ్యాయామ శరీర క్రియలు', questions: 30 },
-        { id: 13, title: 'Energy Systems', title_te: 'శక్తి వ్యవస్థలు', questions: 30 },
-        { id: 14, title: 'Effects of Exercise on Body Systems', title_te: 'శరీర వ్యవస్థలపై వ్యాయామ ప్రభావం', questions: 30 },
-        { id: 15, title: 'Fatigue and Recovery', title_te: 'శ్రమ మరియు కోలుకోవటం', questions: 30 },
-        { id: 16, title: 'Nutrition and Physiology', title_te: 'పోషణ మరియు శరీర క్రియలు', questions: 30 },
-      ]
-    }
-  ]
+  const module = {
+    id: 1,
+    title: 'Introduction to Anatomy and Physiology',
+    title_te: 'శరీర నిర్మాణ మరియు శరీర క్రియల పరిచయం',
+    description: '90 Questions organized by 5 sections',
+    description_te: '90 ప్రశ్నలు 5 విభాగాలలో సంఘటిత',
+    questions: 90,
+    sections: 5,
+  }
 
   return (
     <div className="space-y-8">
@@ -54,85 +24,109 @@ function HomePage({ onModuleClick }) {
         className="text-center mb-8"
       >
         <h2 className="text-4xl font-bold text-black-dark mb-2">
-          {language === 'english' ? 'Learn Anatomy & Physiology' : 'శరీర నిర్మాణం మరియు శరీర క్రియలను నేర్చుకోండి'}
+          {language === 'english' ? 'Introduction to Anatomy & Physiology' : 'శరీర నిర్మాణం మరియు శరీర క్రియల పరిచయం'}
         </h2>
         <p className="text-dark-gray">
           {language === 'english' 
-            ? 'Select a module to start practicing questions organized by sections'
-            : 'విభాగాలు ఆధారంగా సంఘటిత ప్రశ్నలను సాధన చేయడానికి మాడ్యూల్‌ను ఎంచుకోండి'}
+            ? '90 Questions organized by sections - Practice all topics'
+            : '90 ప్రశ్నలు విభాగాలు ఆధారంగా సంఘటిత - అన్ని విషయాలను సాధన చేయండి'}
         </p>
       </motion.div>
 
-      {/* Phases with Module Cards */}
-      {phases.map((phase, phaseIdx) => (
-        <motion.div
-          key={phase.name}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: phaseIdx * 0.1 }}
-          className="space-y-4"
-        >
-          {/* Phase Header */}
-          <div className={`card p-4 ${phase.color}`}>
-            <h3 className="text-black-dark font-bold text-lg">
-              {language === 'english' ? phase.name : phase.name_te}
-            </h3>
+      {/* Module Card */}
+      <motion.div
+        initial={{ opacity: 0, scale: 0.9 }}
+        animate={{ opacity: 1, scale: 1 }}
+        whileHover={{ scale: 1.02, y: -4 }}
+        whileTap={{ scale: 0.98 }}
+        onClick={() => onModuleClick(module.id)}
+        className="card p-8 text-left hover:shadow-card-hover transition text-black-dark border-l-4 border-dark-orange cursor-pointer"
+      >
+        <div className="flex items-start justify-between mb-4">
+          <div className="flex-1">
+            <span className="text-sm font-semibold text-dark-orange">
+              {language === 'english' ? 'Practice Module' : 'సాధన మాడ్యూల్'}
+            </span>
+            <h4 className="text-2xl font-bold text-black-dark mt-2">
+              {language === 'english' ? module.title : module.title_te}
+            </h4>
+            <p className="text-dark-gray mt-3">
+              {language === 'english' ? module.description : module.description_te}
+            </p>
           </div>
-
-          {/* Module Cards Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {phase.modules.map((module, moduleIdx) => (
-              <motion.button
-                key={module.id}
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: phaseIdx * 0.1 + moduleIdx * 0.05 }}
-                whileHover={{ scale: 1.02, y: -4 }}
-                whileTap={{ scale: 0.98 }}
-                onClick={() => onModuleClick(module.id)}
-                className="card p-6 text-left hover:shadow-card-hover transition text-black-dark border-l-4 border-dark-orange"
-              >
-                <div className="flex items-start justify-between mb-3">
-                  <div className="flex-1">
-                    <span className="text-sm font-semibold text-dark-orange">Module {module.id}</span>
-                    <h4 className="text-lg font-bold text-black-dark mt-1">
-                      {language === 'english' ? module.title : module.title_te}
-                    </h4>
-                  </div>
-                  <ChevronRight size={24} className="text-dark-orange flex-shrink-0" />
-                </div>
-                <div className="flex items-center gap-2 text-sm text-dark-gray">
-                  <span className="bg-light-orange px-3 py-1 rounded">
-                    {module.questions} {language === 'english' ? 'Questions' : 'ప్రశ్నలు'}
-                  </span>
-                </div>
-              </motion.button>
-            ))}
-          </div>
-        </motion.div>
-      ))}
+          <ChevronRight size={32} className="text-dark-orange flex-shrink-0 mt-2" />
+        </div>
+      </motion.div>
 
       {/* Stats */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 0.3 }}
-        className="card p-6 bg-light-orange border border-light-orange text-center mt-12"
+        transition={{ delay: 0.2 }}
+        className="card p-6 bg-light-orange border border-light-orange"
       >
-        <div className="grid grid-cols-3 gap-4">
+        <div className="grid grid-cols-3 gap-4 text-center">
           <div>
-            <p className="text-dark-gray font-medium mb-1">Total Modules</p>
-            <p className="text-3xl font-bold text-black-dark">16</p>
+            <p className="text-dark-gray font-medium mb-2">{language === 'english' ? 'Total Sections' : 'మొత్తం విభాగాలు'}</p>
+            <p className="text-4xl font-bold text-black-dark">{module.sections}</p>
           </div>
           <div>
-            <p className="text-dark-gray font-medium mb-1">Total Questions</p>
-            <p className="text-3xl font-bold text-dark-orange">480</p>
+            <p className="text-dark-gray font-medium mb-2">{language === 'english' ? 'Total Questions' : 'మొత్తం ప్రశ్నలు'}</p>
+            <p className="text-4xl font-bold text-dark-orange">{module.questions}</p>
           </div>
           <div>
-            <p className="text-dark-gray font-medium mb-1">Learning Phases</p>
-            <p className="text-3xl font-bold text-black-dark">3</p>
+            <p className="text-dark-gray font-medium mb-2">{language === 'english' ? 'Languages' : 'భాషలు'}</p>
+            <p className="text-4xl font-bold text-black-dark">2</p>
           </div>
         </div>
+      </motion.div>
+
+      {/* Section Preview */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.3 }}
+        className="card p-6 bg-dark-gray border border-dark-gray text-white"
+      >
+        <h3 className="text-lg font-bold mb-4">
+          {language === 'english' ? 'Available Sections:' : 'లభ్యమైన విభాగాలు:'}
+        </h3>
+        <ul className="space-y-2">
+          <li className="flex items-center gap-2">
+            <span className="w-2 h-2 bg-light-orange rounded-full"></span>
+            <span>{language === 'english' ? 'Basic Concepts' : 'ప్రాథమిక కల్పనలు'}</span>
+          </li>
+          <li className="flex items-center gap-2">
+            <span className="w-2 h-2 bg-light-orange rounded-full"></span>
+            <span>{language === 'english' ? 'Branches of Anatomy and Physiology' : 'శరీర నిర్మాణం మరియు క్రియల శాఖలు'}</span>
+          </li>
+          <li className="flex items-center gap-2">
+            <span className="w-2 h-2 bg-light-orange rounded-full"></span>
+            <span>{language === 'english' ? 'Body Organization and Basic Terminology' : 'శరీర సంస్థ మరియు ప్రాథమిక పరిభాషలు'}</span>
+          </li>
+          <li className="flex items-center gap-2">
+            <span className="w-2 h-2 bg-light-orange rounded-full"></span>
+            <span>{language === 'english' ? 'Body Planes and Metabolism' : 'శరీర సమతలాలు మరియు జీవక్రియ'}</span>
+          </li>
+          <li className="flex items-center gap-2">
+            <span className="w-2 h-2 bg-light-orange rounded-full"></span>
+            <span>{language === 'english' ? 'Application in Physical Education' : 'ఫిజికల్ ఎడ్యుకేషన్‌లో అనువర్తనం'}</span>
+          </li>
+        </ul>
+      </motion.div>
+
+      {/* Call to Action */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.4 }}
+        className="card p-6 bg-light-orange border border-light-orange text-center"
+      >
+        <p className="text-black-dark text-lg font-semibold mb-3">
+          {language === 'english' 
+            ? 'Click above to start practicing! You can switch between Practice and Quiz modes anytime.'
+            : 'సాధన ప్రారంభించడానికి పైన క్లిక్ చేయండి! మీరు ఎప్పుడైనా సాధన మరియు క్విజ్ మోడ్‌ల మధ్య మార్చవచ్చు.'}
+        </p>
       </motion.div>
     </div>
   )
