@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
+import LandingPage from './components/LandingPage'
 import HomePage from './components/HomePage'
 import ModuleDetail from './components/ModuleDetail'
 import QuizMode from './components/QuizMode'
@@ -7,9 +8,13 @@ import { BookOpen, Home, Globe, Zap } from 'lucide-react'
 import { useAppContext } from './context/AppContext'
 
 function App() {
-  const [currentPage, setCurrentPage] = useState('home')
+  const [currentPage, setCurrentPage] = useState('landing') // 'landing', 'home', 'module'
   const [selectedModule, setSelectedModule] = useState(null)
   const { language, mode, toggleLanguage, toggleMode } = useAppContext()
+
+  const handleGetStarted = () => {
+    setCurrentPage('home')
+  }
 
   const handleModuleClick = (moduleId) => {
     setSelectedModule(moduleId)
@@ -21,6 +26,14 @@ function App() {
     setSelectedModule(null)
   }
 
+  const handleLogoClick = () => {
+    setCurrentPage('landing')
+  }
+
+  if (currentPage === 'landing') {
+    return <LandingPage onGetStarted={handleGetStarted} />
+  }
+
   return (
     <div className="min-h-screen flex flex-col bg-light-bg">
       {/* HEADER - Mandatory */}
@@ -28,10 +41,14 @@ function App() {
         <div className="max-w-7xl mx-auto">
           {/* Top Bar */}
           <div className="flex items-center justify-between mb-4">
-            <div className="flex items-center gap-3">
+            <motion.div 
+              whileHover={{ scale: 1.05 }}
+              onClick={handleLogoClick}
+              className="flex items-center gap-3 cursor-pointer"
+            >
               <BookOpen size={28} />
               <h1 className="text-2xl font-bold">Syllabus Based Learning</h1>
-            </div>
+            </motion.div>
             {currentPage === 'module' && (
               <button 
                 onClick={handleBack}
@@ -84,13 +101,13 @@ function App() {
       </main>
 
       {/* FOOTER - Mandatory */}
-      <footer className="bg-black-dark text-white py-6 px-6 mt-auto">
+      <footer className="bg-black-dark text-white py-6 px-6 mt-auto border-t-2 border-dark-orange">
         <div className="max-w-7xl mx-auto text-center">
           <p className="text-sm text-gray-400">
             © 2024 Anatomy & Physiology Syllabus-Based Learning
           </p>
           <p className="text-xs text-gray-500 mt-2">
-            16 Modules | 3 Phases | Self-Paced Learning | {language === 'english' ? 'English & Telugu' : 'ఆంగ్లం మరియు తెలుగు'}
+            90 Questions | 5 Sections | {language === 'english' ? 'English & Telugu' : 'ఆంగ్లం మరియు తెలుగు'}
           </p>
         </div>
       </footer>
