@@ -1,23 +1,28 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ChevronDown, ChevronUp, Check, X } from 'lucide-react'
+import { useAppContext } from '../context/AppContext'
 import module1Questions from '../data/module1-questions'
 import module2Questions from '../data/module2-questions'
 import module3Questions from '../data/module3-questions'
+import module1TeluguQuestions from '../data/module1-questions-telugu'
+import module2TeluguQuestions from '../data/module2-questions-telugu'
+import module3TeluguQuestions from '../data/module3-questions-telugu'
 
 function ModuleDetail({ moduleId, onBack }) {
+  const { language } = useAppContext()
   const [loading, setLoading] = useState(true)
   const [selectedSection, setSelectedSection] = useState(null)
   const [expandedQuestion, setExpandedQuestion] = useState(null)
   const [answers, setAnswers] = useState({})
 
   const moduleData = {
-    1: module1Questions,
-    2: module2Questions,
-    3: module3Questions,
+    1: { english: module1Questions, telugu: module1TeluguQuestions },
+    2: { english: module2Questions, telugu: module2TeluguQuestions },
+    3: { english: module3Questions, telugu: module3TeluguQuestions },
   }
 
-  const currentQuestions = moduleData[moduleId] || []
+  const currentQuestions = moduleData[moduleId]?.[language] || []
 
   const modules = [
     { id: 1, title: 'Module 1: Introduction to Anatomy and Physiology', phase: 'Phase 1' },
@@ -87,7 +92,9 @@ function ModuleDetail({ moduleId, onBack }) {
         <div className="card p-8 w-full">
           <div className="flex flex-col items-center gap-4">
             <div className="animate-spin h-12 w-12 border-4 border-dark-orange border-t-transparent rounded-full"></div>
-            <p className="text-black-dark text-center">Loading module...</p>
+            <p className="text-black-dark text-center">
+              {language === 'english' ? 'Loading module...' : 'మాడ్యూల్‌ను లోడ్ చేస్తోంది...'}
+            </p>
           </div>
         </div>
       </div>
@@ -113,13 +120,19 @@ function ModuleDetail({ moduleId, onBack }) {
           animate={{ opacity: 1, y: 0 }}
           className="card p-8 text-center bg-light-orange border border-light-orange"
         >
-          <p className="text-black-dark font-semibold text-lg mb-2">Module Coming Soon</p>
-          <p className="text-dark-gray">Questions for this module are being prepared. Please check back soon or select another module.</p>
+          <p className="text-black-dark font-semibold text-lg mb-2">
+            {language === 'english' ? 'Module Coming Soon' : 'మాడ్యూల్ త్వరలో వస్తుంది'}
+          </p>
+          <p className="text-dark-gray">
+            {language === 'english' 
+              ? 'Questions for this module are being prepared. Please check back soon or select another module.'
+              : 'ఈ మాడ్యూల్‌కు ప్రశ్నలు తయారు చేయబడుతున్నాయి. శీఘ్రంలో తిరిగి చూడండి లేదా వేరే మాడ్యూల్‌ను ఎంచుకోండి.'}
+          </p>
           <button 
             onClick={onBack}
             className="mt-6 px-6 py-2 bg-dark-orange text-white rounded-lg font-medium hover:opacity-90 transition"
           >
-            Back to Modules
+            {language === 'english' ? 'Back to Modules' : 'మాడ్యూల్‌లకు తిరిగి వెళ్లు'}
           </button>
         </motion.div>
       </div>
@@ -136,7 +149,9 @@ function ModuleDetail({ moduleId, onBack }) {
       >
         <p className="text-sm text-dark-gray font-medium mb-1">{currentModule.phase}</p>
         <h2 className="text-2xl font-bold text-black-dark">{currentModule.title}</h2>
-        <p className="text-sm text-dark-gray mt-2">{sectionNames.length} Sections | {currentQuestions.length} Questions</p>
+        <p className="text-sm text-dark-gray mt-2">
+          {sectionNames.length} {language === 'english' ? 'Sections' : 'విభాగాలు'} | {currentQuestions.length} {language === 'english' ? 'Questions' : 'ప్రశ్నలు'}
+        </p>
       </motion.div>
 
       {/* Section Pills (Tabs) */}
@@ -145,7 +160,9 @@ function ModuleDetail({ moduleId, onBack }) {
         animate={{ opacity: 1, y: 0 }}
         className="card p-4"
       >
-        <p className="text-black-dark font-semibold mb-3 text-sm">Select Section:</p>
+        <p className="text-black-dark font-semibold mb-3 text-sm">
+          {language === 'english' ? 'Select Section:' : 'విభాగాన్ని ఎంచుకోండి:'}
+        </p>
         <div className="flex flex-wrap gap-2">
           {sectionNames.map((section, idx) => (
             <motion.button
@@ -179,17 +196,23 @@ function ModuleDetail({ moduleId, onBack }) {
         className="grid grid-cols-3 gap-4"
       >
         <div className="card p-4 text-center">
-          <p className="text-sm text-dark-gray font-medium mb-2">Total</p>
+          <p className="text-sm text-dark-gray font-medium mb-2">
+            {language === 'english' ? 'Total' : 'మొత్తం'}
+          </p>
           <p className="text-3xl font-bold text-black-dark">{selectedQuestions.length}</p>
         </div>
         <div className="card p-4 text-center">
-          <p className="text-sm text-dark-gray font-medium mb-2">Answered</p>
+          <p className="text-sm text-dark-gray font-medium mb-2">
+            {language === 'english' ? 'Answered' : 'సమాధానమైనవి'}
+          </p>
           <p className="text-3xl font-bold text-dark-orange">
             {selectedQuestions.filter(q => answers[q.id]).length}
           </p>
         </div>
         <div className="card p-4 text-center">
-          <p className="text-sm text-dark-gray font-medium mb-2">Correct</p>
+          <p className="text-sm text-dark-gray font-medium mb-2">
+            {language === 'english' ? 'Correct' : 'సరైనవి'}
+          </p>
           <p className="text-3xl font-bold text-black-dark">{correctCount}</p>
         </div>
       </motion.div>
@@ -314,7 +337,9 @@ function ModuleDetail({ moduleId, onBack }) {
                           transition={{ duration: 0.3, delay: 0.1 }}
                           className="mt-3 p-3 rounded bg-light-bg border border-light-orange text-xs"
                         >
-                          <p className="text-black-dark font-semibold mb-1">Explanation:</p>
+                          <p className="text-black-dark font-semibold mb-1">
+                            {language === 'english' ? 'Explanation:' : 'వివరణ:'}
+                          </p>
                           <p className="text-black-dark">{question.explanation}</p>
                         </motion.div>
                       )}
@@ -335,7 +360,11 @@ function ModuleDetail({ moduleId, onBack }) {
         className="card p-4 bg-light-orange border border-light-orange"
       >
         <div className="text-center">
-          <p className="text-black-dark mb-2">Progress: {selectedQuestions.filter(q => answers[q.id]).length} of {selectedQuestions.length}</p>
+          <p className="text-black-dark mb-2">
+            {language === 'english' 
+              ? `Progress: ${selectedQuestions.filter(q => answers[q.id]).length} of ${selectedQuestions.length}`
+              : `ప్రగతి: ${selectedQuestions.filter(q => answers[q.id]).length} లో ${selectedQuestions.length}`}
+          </p>
           <div className="w-full bg-light-bg rounded-full h-2.5">
             <motion.div
               initial={{ width: 0 }}
@@ -345,7 +374,9 @@ function ModuleDetail({ moduleId, onBack }) {
             />
           </div>
           <p className="text-black-dark mt-3 text-sm font-semibold">
-            Correct: {correctCount} out of {selectedQuestions.length}
+            {language === 'english'
+              ? `Correct: ${correctCount} out of ${selectedQuestions.length}`
+              : `సరైనవి: ${correctCount} లో ${selectedQuestions.length}`}
           </p>
         </div>
       </motion.div>

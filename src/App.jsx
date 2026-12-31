@@ -2,11 +2,14 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import HomePage from './components/HomePage'
 import ModuleDetail from './components/ModuleDetail'
-import { BookOpen, Home } from 'lucide-react'
+import QuizMode from './components/QuizMode'
+import { BookOpen, Home, Globe, Zap } from 'lucide-react'
+import { useAppContext } from './context/AppContext'
 
 function App() {
   const [currentPage, setCurrentPage] = useState('home')
   const [selectedModule, setSelectedModule] = useState(null)
+  const { language, mode, toggleLanguage, toggleMode } = useAppContext()
 
   const handleModuleClick = (moduleId) => {
     setSelectedModule(moduleId)
@@ -22,20 +25,48 @@ function App() {
     <div className="min-h-screen flex flex-col bg-light-bg">
       {/* HEADER - Mandatory */}
       <header className="bg-black-dark text-white py-4 px-6 shadow-md">
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <BookOpen size={28} />
-            <h1 className="text-2xl font-bold">Syllabus Based Learning</h1>
+        <div className="max-w-7xl mx-auto">
+          {/* Top Bar */}
+          <div className="flex items-center justify-between mb-4">
+            <div className="flex items-center gap-3">
+              <BookOpen size={28} />
+              <h1 className="text-2xl font-bold">Syllabus Based Learning</h1>
+            </div>
+            {currentPage === 'module' && (
+              <button 
+                onClick={handleBack}
+                className="p-2 hover:bg-dark-orange rounded-lg transition flex items-center gap-2"
+              >
+                <Home size={24} />
+                <span className="text-sm">Back</span>
+              </button>
+            )}
           </div>
-          {currentPage === 'module' && (
-            <button 
-              onClick={handleBack}
-              className="p-2 hover:bg-dark-orange rounded-lg transition flex items-center gap-2"
+
+          {/* Toggle Controls */}
+          <div className="flex gap-4 flex-wrap">
+            {/* Language Toggle */}
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              onClick={toggleLanguage}
+              className="flex items-center gap-2 px-4 py-2 rounded-lg bg-light-orange text-black-dark font-medium hover:bg-dark-orange hover:text-white transition text-sm"
             >
-              <Home size={24} />
-              <span className="text-sm">Back</span>
-            </button>
-          )}
+              <Globe size={18} />
+              {language === 'english' ? 'English' : 'తెలుగు'}
+            </motion.button>
+
+            {/* Mode Toggle */}
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              onClick={toggleMode}
+              className="flex items-center gap-2 px-4 py-2 rounded-lg bg-light-orange text-black-dark font-medium hover:bg-dark-orange hover:text-white transition text-sm"
+            >
+              <Zap size={18} />
+              {mode === 'practice' ? (language === 'english' ? 'Practice' : 'సాధన') : (language === 'english' ? 'Quiz' : 'క్విజ్')}
+            </motion.button>
+          </div>
         </div>
       </header>
 
@@ -44,8 +75,10 @@ function App() {
         <div className="max-w-7xl mx-auto">
           {currentPage === 'home' ? (
             <HomePage onModuleClick={handleModuleClick} />
-          ) : (
+          ) : mode === 'practice' ? (
             <ModuleDetail moduleId={selectedModule} onBack={handleBack} />
+          ) : (
+            <QuizMode moduleId={selectedModule} onBack={handleBack} />
           )}
         </div>
       </main>
@@ -57,7 +90,7 @@ function App() {
             © 2024 Anatomy & Physiology Syllabus-Based Learning
           </p>
           <p className="text-xs text-gray-500 mt-2">
-            16 Modules | 3 Phases | Self-Paced Learning
+            16 Modules | 3 Phases | Self-Paced Learning | {language === 'english' ? 'English & Telugu' : 'ఆంగ్లం మరియు తెలుగు'}
           </p>
         </div>
       </footer>
