@@ -9,7 +9,7 @@ const module3Questions = [
   {
     id: 61,
     part: "A",
-    section: "Basic Physiology Branches",
+    section: "Basic Concepts",
     text: "What is the study of the functions of the human body called?",
     category: "Branches of Physiology",
     difficulty: "easy",
@@ -25,7 +25,7 @@ const module3Questions = [
   {
     id: 62,
     part: "A",
-    section: "Basic Physiology Branches",
+    section: "Basic Concepts",
     text: "Which branch of Physiology deals with the study of body functions during physical exercise?",
     category: "Branches of Physiology",
     difficulty: "easy",
@@ -41,7 +41,7 @@ const module3Questions = [
   {
     id: 63,
     part: "A",
-    section: "Basic Physiology Branches",
+    section: "Basic Concepts",
     text: "Sports Physiology mainly deals with:",
     category: "Branches of Physiology",
     difficulty: "easy",
@@ -57,7 +57,7 @@ const module3Questions = [
   {
     id: 64,
     part: "A",
-    section: "Basic Physiology Branches",
+    section: "Basic Concepts",
     text: "Which branch of Physiology studies the functioning of the nervous system?",
     category: "Branches of Physiology",
     difficulty: "easy",
@@ -73,7 +73,7 @@ const module3Questions = [
   {
     id: 65,
     part: "A",
-    section: "Basic Physiology Branches",
+    section: "Basic Concepts",
     text: "Which branch studies the functioning of the heart and blood vessels?",
     category: "Branches of Physiology",
     difficulty: "easy",
@@ -89,7 +89,7 @@ const module3Questions = [
   {
     id: 66,
     part: "A",
-    section: "Basic Physiology Branches",
+    section: "Basic Concepts",
     text: "The study of the functioning of the respiratory system is called:",
     category: "Branches of Physiology",
     difficulty: "easy",
@@ -105,7 +105,7 @@ const module3Questions = [
   {
     id: 67,
     part: "A",
-    section: "Basic Physiology Branches",
+    section: "Basic Concepts",
     text: "Which branch studies the functions of individual cells?",
     category: "Branches of Physiology",
     difficulty: "easy",
@@ -121,7 +121,7 @@ const module3Questions = [
   {
     id: 68,
     part: "A",
-    section: "Basic Physiology Branches",
+    section: "Basic Concepts",
     text: "Which branch studies how environmental conditions affect body functions?",
     category: "Branches of Physiology",
     difficulty: "easy",
@@ -137,7 +137,7 @@ const module3Questions = [
   {
     id: 69,
     part: "A",
-    section: "Basic Physiology Branches",
+    section: "Basic Concepts",
     text: "Which branch deals with the normal functioning of the human body?",
     category: "Branches of Physiology",
     difficulty: "easy",
@@ -153,7 +153,7 @@ const module3Questions = [
   {
     id: 70,
     part: "A",
-    section: "Basic Physiology Branches",
+    section: "Basic Concepts",
     text: "Which branch of Physiology deals with the functioning of the kidneys?",
     category: "Branches of Physiology",
     difficulty: "easy",
@@ -171,7 +171,7 @@ const module3Questions = [
   {
     id: 71,
     part: "B",
-    section: "Applied Physiology",
+    section: "Application in Physical Education",
     text: "During running, the heart rate increases to supply more blood to working muscles. Which branch studies this response?",
     category: "Branches of Physiology",
     difficulty: "medium",
@@ -187,7 +187,7 @@ const module3Questions = [
   {
     id: 72,
     part: "B",
-    section: "Applied Physiology",
+    section: "Application in Physical Education",
     text: "Which branch helps understand muscle coordination and nervous control during sports?",
     category: "Branches of Physiology",
     difficulty: "medium",
@@ -203,7 +203,7 @@ const module3Questions = [
   {
     id: 73,
     part: "B",
-    section: "Applied Physiology",
+    section: "Application in Physical Education",
     text: "Which branch is most useful for understanding oxygen consumption during exercise?",
     category: "Branches of Physiology",
     difficulty: "medium",
@@ -219,7 +219,7 @@ const module3Questions = [
   {
     id: 74,
     part: "B",
-    section: "Applied Physiology",
+    section: "Application in Physical Education",
     text: "Which branch studies the body's ability to maintain normal functions in hot and cold conditions?",
     category: "Branches of Physiology",
     difficulty: "medium",
@@ -235,7 +235,7 @@ const module3Questions = [
   {
     id: 75,
     part: "B",
-    section: "Applied Physiology",
+    section: "Application in Physical Education",
     text: "Which branch is directly concerned with improving physical performance through scientific exercise training?",
     category: "Branches of Physiology",
     difficulty: "medium",
@@ -251,7 +251,7 @@ const module3Questions = [
   {
     id: 76,
     part: "B",
-    section: "Applied Physiology",
+    section: "Application in Physical Education",
     text: "Which of the following is an example of an adaptation to regular endurance training?",
     category: "Branches of Physiology",
     difficulty: "medium",
@@ -267,7 +267,7 @@ const module3Questions = [
   {
     id: 77,
     part: "B",
-    section: "Applied Physiology",
+    section: "Application in Physical Education",
     text: "Which branch of Physiology studies how the digestive system processes food and absorbs nutrients?",
     category: "Branches of Physiology",
     difficulty: "medium",
@@ -283,7 +283,7 @@ const module3Questions = [
   {
     id: 78,
     part: "B",
-    section: "Applied Physiology",
+    section: "Application in Physical Education",
     text: "The study of hormones and their effects on body functions belongs to:",
     category: "Branches of Physiology",
     difficulty: "medium",
@@ -299,7 +299,7 @@ const module3Questions = [
   {
     id: 79,
     part: "B",
-    section: "Applied Physiology",
+    section: "Application in Physical Education",
     text: "Which branch studies the functioning of muscles during contraction and relaxation?",
     category: "Branches of Physiology",
     difficulty: "medium",
@@ -315,7 +315,7 @@ const module3Questions = [
   {
     id: 80,
     part: "B",
-    section: "Applied Physiology",
+    section: "Application in Physical Education",
     text: "Which branch studies how the body uses energy during physical activity?",
     category: "Branches of Physiology",
     difficulty: "medium",
@@ -333,7 +333,7 @@ const module3Questions = [
   {
     id: 81,
     part: "C",
-    section: "Advanced Applications",
+    section: "Application in Physical Education",
     text: "An athlete's heart rate gradually becomes lower at rest after several months of endurance training. Which branch explains this adaptation?",
     category: "Branches of Physiology",
     difficulty: "hard",
@@ -349,7 +349,7 @@ const module3Questions = [
   {
     id: 82,
     part: "C",
-    section: "Advanced Applications",
+    section: "Application in Physical Education",
     text: "A player performs continuous running and uses oxygen to produce energy. Which physiological process is mainly involved?",
     category: "Branches of Physiology",
     difficulty: "hard",
@@ -365,7 +365,7 @@ const module3Questions = [
   {
     id: 83,
     part: "C",
-    section: "Advanced Applications",
+    section: "Application in Physical Education",
     text: "A sprinter performs a short, explosive activity requiring rapid energy production. Which energy system is especially important during the initial seconds?",
     category: "Branches of Physiology",
     difficulty: "hard",
@@ -381,7 +381,7 @@ const module3Questions = [
   {
     id: 84,
     part: "C",
-    section: "Advanced Applications",
+    section: "Application in Physical Education",
     text: "A player experiences overheating while playing in hot weather. Which physiological mechanism helps reduce body temperature?",
     category: "Branches of Physiology",
     difficulty: "hard",
@@ -397,7 +397,7 @@ const module3Questions = [
   {
     id: 85,
     part: "C",
-    section: "Advanced Applications",
+    section: "Application in Physical Education",
     text: "Which branch is most relevant for studying the effect of altitude on oxygen availability and exercise performance?",
     category: "Branches of Physiology",
     difficulty: "hard",
@@ -413,7 +413,7 @@ const module3Questions = [
   {
     id: 86,
     part: "C",
-    section: "Advanced Applications",
+    section: "Application in Physical Education",
     text: "A coach wants to understand why an athlete becomes fatigued during repeated high-intensity exercise. Which branch is most useful?",
     category: "Branches of Physiology",
     difficulty: "hard",
@@ -429,7 +429,7 @@ const module3Questions = [
   {
     id: 87,
     part: "C",
-    section: "Advanced Applications",
+    section: "Application in Physical Education",
     text: "Which of the following correctly explains the relationship between Sports Physiology and Exercise Physiology?",
     category: "Branches of Physiology",
     difficulty: "hard",
@@ -445,7 +445,7 @@ const module3Questions = [
   {
     id: 88,
     part: "C",
-    section: "Advanced Applications",
+    section: "Application in Physical Education",
     text: "Which physiological system is primarily responsible for transporting oxygen from the lungs to working muscles?",
     category: "Branches of Physiology",
     difficulty: "hard",
@@ -461,7 +461,7 @@ const module3Questions = [
   {
     id: 89,
     part: "C",
-    section: "Advanced Applications",
+    section: "Application in Physical Education",
     text: "Which branch studies how nerve impulses produce muscle responses during physical activities?",
     category: "Branches of Physiology",
     difficulty: "hard",
@@ -477,7 +477,7 @@ const module3Questions = [
   {
     id: 90,
     part: "C",
-    section: "Advanced Applications",
+    section: "Application in Physical Education",
     text: "Which of the following is the main application of Exercise Physiology for a Physical Education teacher?",
     category: "Branches of Physiology",
     difficulty: "hard",

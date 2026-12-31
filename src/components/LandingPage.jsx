@@ -28,9 +28,9 @@ function LandingPage({ onGetStarted }) {
       about_btn: 'Know More',
       support_title: 'Your Practice, Our Support',
       support_items: [
-        { icon: '?', title: '500+', desc: 'Questions' },
-        { icon: Users, title: '100%', desc: 'Exam Oriented' },
-        { icon: TrendingUp, title: 'Track', desc: 'Progress' },
+        { emoji: '📝', title: '500+', desc: 'Questions' },
+        { emoji: '🎯', title: '100%', desc: 'Exam Oriented' },
+        { emoji: '📈', title: 'Track', desc: 'Progress' },
       ],
       footer: 'AP DSC Physical Education | Anatomy & Physiology Practice Hub',
       stay_connected: 'Stay Connected:',
@@ -57,9 +57,9 @@ function LandingPage({ onGetStarted }) {
       about_btn: 'మరిన్ని తెలుసుకోండి',
       support_title: 'మీ సాధన, మా సపోర్ట్',
       support_items: [
-        { icon: '?', title: '500+', desc: 'ప్రశ్నలు' },
-        { icon: Users, title: '100%', desc: 'పరీక్ష ఆధారిత' },
-        { icon: TrendingUp, title: 'ట్రాక్', desc: 'ప్రగతి' },
+        { emoji: '📝', title: '500+', desc: 'ప్రశ్నలు' },
+        { emoji: '🎯', title: '100%', desc: 'పరీక్ష ఆధారిత' },
+        { emoji: '📈', title: 'ట్రాక్', desc: 'ప్రగతి' },
       ],
       footer: 'AP DSC ఫిజికల్ ఎడ్యుకేషన్ | శరీర నిర్మాణం & శరీర క్రియల సాధన హబ్',
       stay_connected: 'సংযుక్తంగా ఉండండి:',
@@ -124,7 +124,7 @@ function LandingPage({ onGetStarted }) {
                   onClick={toggleLanguage}
                   className="px-6 py-3 rounded-full bg-white text-black-dark font-semibold flex items-center gap-2 hover:shadow-lg transition"
                 >
-                  🌐 {language === 'english' ? 'English' : 'తెలుగు'}
+                  {language === 'english' ? 'English' : 'తెలుగు'}
                 </motion.button>
                 <motion.button
                   whileHover={{ scale: 1.05 }}
@@ -135,7 +135,7 @@ function LandingPage({ onGetStarted }) {
                       : 'bg-dark-gray text-white hover:bg-dark-orange'
                   }`}
                 >
-                  🏆 {mode === 'quiz' ? t.cta_quiz : t.cta_practice}
+                  {mode === 'quiz' ? t.cta_quiz : t.cta_practice}
                 </motion.button>
               </div>
 
@@ -146,7 +146,7 @@ function LandingPage({ onGetStarted }) {
                   onClick={onGetStarted}
                   className="px-8 py-4 bg-dark-orange text-white font-bold rounded-lg flex items-center gap-2 hover:shadow-lg transition text-lg"
                 >
-                  🏆 {t.cta_quiz}
+                  {t.cta_quiz}
                   <ArrowRight size={20} />
                 </motion.button>
                 <motion.button
@@ -154,7 +154,7 @@ function LandingPage({ onGetStarted }) {
                   onClick={onGetStarted}
                   className="px-8 py-4 bg-black-dark border-2 border-dark-orange text-white font-bold rounded-lg flex items-center gap-2 hover:bg-dark-orange transition text-lg"
                 >
-                  ✏️ {t.cta_practice}
+                  {t.cta_practice}
                   <ArrowRight size={20} />
                 </motion.button>
               </div>
@@ -168,7 +168,7 @@ function LandingPage({ onGetStarted }) {
               className="hidden md:block"
             >
               <div className="bg-gradient-to-br from-dark-orange to-dark-orange/50 rounded-2xl p-8 text-center">
-                <div className="text-7xl mb-4">🫀</div>
+                <div className="text-7xl mb-4">❤️</div>
                 <p className="text-white font-bold text-xl">Anatomy & Physiology</p>
                 <p className="text-gray-300 mt-4">Master the concepts with 90 expert-curated questions</p>
               </div>
@@ -202,7 +202,7 @@ function LandingPage({ onGetStarted }) {
                   onClick={onGetStarted}
                   className="px-8 py-3 bg-dark-orange text-white font-bold rounded-lg flex items-center gap-2 hover:shadow-lg transition"
                 >
-                  🏆 {t.cta_quiz}
+                  {t.cta_quiz}
                   <ArrowRight size={18} />
                 </motion.button>
                 <motion.button
@@ -210,7 +210,7 @@ function LandingPage({ onGetStarted }) {
                   onClick={onGetStarted}
                   className="px-8 py-3 bg-black-dark text-white font-bold rounded-lg flex items-center gap-2 hover:bg-dark-gray transition"
                 >
-                  ✏️ {t.cta_practice}
+                  {t.cta_practice}
                   <ArrowRight size={18} />
                 </motion.button>
               </div>
@@ -310,7 +310,7 @@ function LandingPage({ onGetStarted }) {
                 transition={{ duration: 0.5, delay: idx * 0.1 }}
                 className="card p-8 text-center bg-white border-t-4 border-dark-orange hover:shadow-card-hover transition"
               >
-                <div className="text-5xl mb-4">{item.icon}</div>
+                <div className="text-5xl mb-4">{item.emoji}</div>
                 <h4 className="text-3xl font-bold text-dark-orange mb-2">{item.title}</h4>
                 <p className="text-dark-gray">{item.desc}</p>
               </motion.div>
@@ -324,7 +324,7 @@ function LandingPage({ onGetStarted }) {
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
             <div>
-              <h4 className="font-bold mb-4 text-lg">📚 {t.brand}</h4>
+              <h4 className="font-bold mb-4 text-lg">{t.brand}</h4>
               <p className="text-gray-400">Master Anatomy & Physiology for AP DSC exams</p>
             </div>
             <div className="text-center">
@@ -340,7 +340,7 @@ function LandingPage({ onGetStarted }) {
             </div>
           </div>
           <div className="border-t border-dark-gray pt-8 text-center text-gray-400">
-            <p>&copy; 2024 AP DSC Physical Education. All rights reserved.</p>
+            <p>© 2024 AP DSC Physical Education. All rights reserved.</p>
           </div>
         </div>
       </footer>

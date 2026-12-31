@@ -9,7 +9,7 @@ const module2Questions = [
   {
     id: 31,
     part: "A",
-    section: "Basic Branches",
+    section: "Branches of Anatomy and Physiology",
     text: "Which branch of Anatomy deals with the study of structures visible to the naked eye?",
     category: "Branches of Anatomy",
     difficulty: "easy",
@@ -25,7 +25,7 @@ const module2Questions = [
   {
     id: 32,
     part: "A",
-    section: "Basic Branches",
+    section: "Branches of Anatomy and Physiology",
     text: "The study of body structures using a microscope is called:",
     category: "Branches of Anatomy",
     difficulty: "easy",
@@ -41,7 +41,7 @@ const module2Questions = [
   {
     id: 33,
     part: "A",
-    section: "Basic Branches",
+    section: "Branches of Anatomy and Physiology",
     text: "Which branch of Anatomy studies the human body region by region?",
     category: "Branches of Anatomy",
     difficulty: "easy",
@@ -57,7 +57,7 @@ const module2Questions = [
   {
     id: 34,
     part: "A",
-    section: "Basic Branches",
+    section: "Branches of Anatomy and Physiology",
     text: "The study of the human body according to different organ systems is known as:",
     category: "Branches of Anatomy",
     difficulty: "easy",
@@ -73,7 +73,7 @@ const module2Questions = [
   {
     id: 35,
     part: "A",
-    section: "Basic Branches",
+    section: "Branches of Anatomy and Physiology",
     text: "Which branch studies the external features of the body and their relationship with internal structures?",
     category: "Branches of Anatomy",
     difficulty: "easy",
@@ -89,7 +89,7 @@ const module2Questions = [
   {
     id: 36,
     part: "A",
-    section: "Basic Branches",
+    section: "Branches of Anatomy and Physiology",
     text: "The study of changes in body structure from fertilization to adulthood is called:",
     category: "Branches of Anatomy",
     difficulty: "easy",
@@ -105,7 +105,7 @@ const module2Questions = [
   {
     id: 37,
     part: "A",
-    section: "Basic Branches",
+    section: "Branches of Anatomy and Physiology",
     text: "Which branch compares the anatomical structures of different species?",
     category: "Branches of Anatomy",
     difficulty: "easy",
@@ -121,7 +121,7 @@ const module2Questions = [
   {
     id: 38,
     part: "A",
-    section: "Basic Branches",
+    section: "Branches of Anatomy and Physiology",
     text: "Which branch of Anatomy deals with the practical application of anatomical knowledge in medical practice?",
     category: "Branches of Anatomy",
     difficulty: "easy",
@@ -137,7 +137,7 @@ const module2Questions = [
   {
     id: 39,
     part: "A",
-    section: "Basic Branches",
+    section: "Branches of Anatomy and Physiology",
     text: "Which branch studies the body structures through X-rays, CT scans and MRI?",
     category: "Branches of Anatomy",
     difficulty: "easy",
@@ -153,7 +153,7 @@ const module2Questions = [
   {
     id: 40,
     part: "A",
-    section: "Basic Branches",
+    section: "Branches of Anatomy and Physiology",
     text: "Which branch of Anatomy is mainly concerned with the study of body structures related to disease and medical diagnosis?",
     category: "Branches of Anatomy",
     difficulty: "easy",
@@ -171,7 +171,7 @@ const module2Questions = [
   {
     id: 41,
     part: "B",
-    section: "Applied Knowledge",
+    section: "Branches of Anatomy and Physiology",
     text: "Which of the following is an example of Gross Anatomy?",
     category: "Branches of Anatomy",
     difficulty: "medium",
@@ -187,7 +187,7 @@ const module2Questions = [
   {
     id: 42,
     part: "B",
-    section: "Applied Knowledge",
+    section: "Branches of Anatomy and Physiology",
     text: "Histology is a subdivision of which branch of Anatomy?",
     category: "Branches of Anatomy",
     difficulty: "medium",
@@ -203,7 +203,7 @@ const module2Questions = [
   {
     id: 43,
     part: "B",
-    section: "Applied Knowledge",
+    section: "Branches of Anatomy and Physiology",
     text: "Cytology is mainly concerned with the study of:",
     category: "Branches of Anatomy",
     difficulty: "medium",
@@ -219,7 +219,7 @@ const module2Questions = [
   {
     id: 44,
     part: "B",
-    section: "Applied Knowledge",
+    section: "Branches of Anatomy and Physiology",
     text: "A Physical Education teacher studies all the muscles, bones and nerves of the upper limb together. Which approach is being used?",
     category: "Branches of Anatomy",
     difficulty: "medium",
@@ -235,7 +235,7 @@ const module2Questions = [
   {
     id: 45,
     part: "B",
-    section: "Applied Knowledge",
+    section: "Branches of Anatomy and Physiology",
     text: "Studying the entire skeletal system independently of other systems is an example of:",
     category: "Branches of Anatomy",
     difficulty: "medium",
@@ -251,7 +251,7 @@ const module2Questions = [
   {
     id: 46,
     part: "B",
-    section: "Applied Knowledge",
+    section: "Branches of Anatomy and Physiology",
     text: "Identifying the location of the patella by examining the knee region is an example of:",
     category: "Branches of Anatomy",
     difficulty: "medium",
@@ -267,7 +267,7 @@ const module2Questions = [
   {
     id: 47,
     part: "B",
-    section: "Applied Knowledge",
+    section: "Branches of Anatomy and Physiology",
     text: "Which branch is most useful for understanding the anatomical changes that occur during embryonic development?",
     category: "Branches of Anatomy",
     difficulty: "medium",
@@ -283,7 +283,7 @@ const module2Questions = [
   {
     id: 48,
     part: "B",
-    section: "Applied Knowledge",
+    section: "Branches of Anatomy and Physiology",
     text: "Which technique is especially useful in Radiological Anatomy?",
     category: "Branches of Anatomy",
     difficulty: "medium",
@@ -299,7 +299,7 @@ const module2Questions = [
   {
     id: 49,
     part: "B",
-    section: "Applied Knowledge",
+    section: "Branches of Anatomy and Physiology",
     text: "Studying the anatomical differences between the human arm and a monkey's forelimb belongs to:",
     category: "Branches of Anatomy",
     difficulty: "medium",
@@ -315,7 +315,7 @@ const module2Questions = [
   {
     id: 50,
     part: "B",
-    section: "Applied Knowledge",
+    section: "Branches of Anatomy and Physiology",
     text: "Which branch is most directly useful when studying the relationship between anatomical structures and sports injuries?",
     category: "Branches of Anatomy",
     difficulty: "medium",
@@ -333,7 +333,7 @@ const module2Questions = [
   {
     id: 51,
     part: "C",
-    section: "Advanced Applications",
+    section: "Branches of Anatomy and Physiology",
     text: "A doctor examines an MRI image to identify a damaged ligament. Which branch of Anatomy is being applied?",
     category: "Branches of Anatomy",
     difficulty: "hard",
@@ -349,7 +349,7 @@ const module2Questions = [
   {
     id: 52,
     part: "C",
-    section: "Advanced Applications",
+    section: "Branches of Anatomy and Physiology",
     text: "Which of the following pairs is correctly matched?",
     category: "Branches of Anatomy",
     difficulty: "hard",
@@ -365,7 +365,7 @@ const module2Questions = [
   {
     id: 53,
     part: "C",
-    section: "Advanced Applications",
+    section: "Branches of Anatomy and Physiology",
     text: "Which of the following is NOT a subdivision of Microscopic Anatomy?",
     category: "Branches of Anatomy",
     difficulty: "hard",
@@ -381,7 +381,7 @@ const module2Questions = [
   {
     id: 54,
     part: "C",
-    section: "Advanced Applications",
+    section: "Branches of Anatomy and Physiology",
     text: "Which anatomical approach is most suitable for studying all structures of the thorax together?",
     category: "Branches of Anatomy",
     difficulty: "hard",
@@ -397,7 +397,7 @@ const module2Questions = [
   {
     id: 55,
     part: "C",
-    section: "Advanced Applications",
+    section: "Branches of Anatomy and Physiology",
     text: "Which branch of Anatomy is most useful for identifying the position of muscles before administering an injection?",
     category: "Branches of Anatomy",
     difficulty: "hard",
@@ -413,7 +413,7 @@ const module2Questions = [
   {
     id: 56,
     part: "C",
-    section: "Advanced Applications",
+    section: "Branches of Anatomy and Physiology",
     text: "Which of the following statements about Regional and Systemic Anatomy is correct?",
     category: "Branches of Anatomy",
     difficulty: "hard",
@@ -429,7 +429,7 @@ const module2Questions = [
   {
     id: 57,
     part: "C",
-    section: "Advanced Applications",
+    section: "Branches of Anatomy and Physiology",
     text: "A researcher studies how the structure of the human body changes from childhood to old age. This is an example of:",
     category: "Branches of Anatomy",
     difficulty: "hard",
@@ -445,7 +445,7 @@ const module2Questions = [
   {
     id: 58,
     part: "C",
-    section: "Advanced Applications",
+    section: "Branches of Anatomy and Physiology",
     text: "Which of the following is the correct classification?",
     category: "Branches of Anatomy",
     difficulty: "hard",
@@ -461,7 +461,7 @@ const module2Questions = [
   {
     id: 59,
     part: "C",
-    section: "Advanced Applications",
+    section: "Branches of Anatomy and Physiology",
     text: "A Physical Education teacher examines the external landmarks of the shoulder to understand the position of the underlying muscles. Which branch is most relevant?",
     category: "Branches of Anatomy",
     difficulty: "hard",
@@ -477,7 +477,7 @@ const module2Questions = [
   {
     id: 60,
     part: "C",
-    section: "Advanced Applications",
+    section: "Branches of Anatomy and Physiology",
     text: "Which combination correctly represents the three major approaches to studying Gross Anatomy?",
     category: "Branches of Anatomy",
     difficulty: "hard",
